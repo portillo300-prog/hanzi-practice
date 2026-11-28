@@ -758,7 +758,7 @@
       '<div class="screen about">' +
       '<div class="topbar"><button class="btn" data-go="#/">‹ Home</button>' + themeSeg() + '</div>' +
       '<div class="acard"><h2>写汉字 Hanzi Practice</h2><p>A little app for practicing Chinese characters: trace each stroke in the right order, see the pinyin with tone colors, and learn what it means. It works with no internet, and nothing you do here leaves the device — no accounts, no tracking.</p></div>' +
-      '<div class="acard"><h2>Voice recordings</h2><p>The spoken characters and words are real recordings by native speakers, shared on Wikimedia Commons (Lingua Libre and the Chinese pronunciation set) under Creative Commons licenses. Thank you to everyone who lent their voice! Tap a character to see its recording page.</p>' +
+      '<div class="acard"><h2>Voice recordings</h2><p>Every single character is read by one real speaker from a public-domain Mandarin pronunciation set (one clear voice, every tone). Some words are real recordings by native speakers, shared on Wikimedia Commons (Lingua Libre and the Chinese pronunciation set) under Creative Commons licenses. Thank you to everyone who lent their voice! Tap a character to see where its recording comes from.</p>' +
       (speakers || '<p class="muted">Audio is coming soon.</p>') + '</div>' +
       '<div class="acard"><h2>Words</h2><p>Ideas and pinyin for the words in the Word Lab were checked against <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a> (Creative Commons Attribution-ShareAlike 4.0). The kid-friendly meanings were written by hand.</p></div>' +
       '<div class="acard"><h2>Stroke order</h2><p>Stroke animations use <a href="https://hanziwriter.org" target="_blank" rel="noopener">Hanzi Writer</a> (MIT License), with character data from <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener">Make Me a Hanzi</a> and <a href="https://github.com/parsimonhi/animCJK" target="_blank" rel="noopener">AnimCJK</a>, based on the Arphic PL fonts (Arphic Public License).</p></div>' +
@@ -853,7 +853,9 @@
      Notes, meanings and glosses are English sentences that contain Chinese ("放学 = class is over"). In Traditional mode every Chinese character that is
      added to the screen is converted with the app's own simplified/traditional pairs (lessons, stories, sentences, photos), so none stays Simplified. */
   var S2T = {};
-  function addPair(sv, tv) { if (typeof sv !== 'string' || typeof tv !== 'string') return; var a = Array.from(sv), b = Array.from(tv); if (a.length === b.length) a.forEach(function (c, i) { if (c !== b[i]) S2T[c] = b[i]; }); }
+  // 只 (only = 只, measure word = 隻) and 干 (干 / 乾 / 幹) depend on the word, so the safety net never changes them (Lesson 8: 只看見 = only see)
+  var KEEP_T = { '只': 1, '干': 1 };
+  function addPair(sv, tv) { if (typeof sv !== 'string' || typeof tv !== 'string') return; var a = Array.from(sv), b = Array.from(tv); if (a.length === b.length) a.forEach(function (c, i) { if (c !== b[i] && !KEEP_T[c]) S2T[c] = b[i]; }); }
   (function () {
     function walk(o) {
       if (!o || typeof o !== 'object') return;

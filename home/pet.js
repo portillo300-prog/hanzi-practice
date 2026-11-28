@@ -24,11 +24,22 @@
     capybara:  { kind: 'capybara', name: 'Capybara', fur: '#b98355', dark: '#9a6a40', chest: '#e6c593', snout: '#a06f45', nose: '#4a3224', ear: '#e8a98f', price: 250 },
     peacock:   { kind: 'peacock', name: 'Blue peacock', fur: '#2f93d6', dark: '#1f6fb0', chest: '#8fd8ee', face: '#f2fbff', beak: '#ffb02e', crest: '#3fcab8', price: 300 },
     dragonred: { kind: 'dragon', name: 'Red dragon', fur: '#e5483f', dark: '#c1352e', chest: '#ffe08a', belly: '#e9b84a', mane: '#ffb347', horn: '#fff0c4', whisker: '#ffd966', price: 400 },
-    dragonjade: { kind: 'dragon', name: 'Jade dragon', fur: '#3fbf8c', dark: '#2a9a6c', chest: '#fff3b0', belly: '#e3c75a', mane: '#86e3b8', horn: '#fffbe0', whisker: '#ffe27a', price: 400 }
+    dragonjade: { kind: 'dragon', name: 'Jade dragon', fur: '#3fbf8c', dark: '#2a9a6c', chest: '#fff3b0', belly: '#e3c75a', mane: '#86e3b8', horn: '#fffbe0', whisker: '#ffe27a', price: 400 },
+    zrat:     { kind: 'rat', name: 'Little rat', fur: '#b9bec8', dark: '#9aa0ab', chest: '#f1f2f5', ear: '#ffc2cc', price: 150 },
+    zox:      { kind: 'ox', name: 'Ox', fur: '#f3e2c7', dark: '#d9c39a', chest: '#fff4e2', ear: '#f7b9b0', patch: '#8a5a3c', snout: '#f7b9b0', horn: '#fff4d6', hornLine: '#cdb27f', price: 250 },
+    ztiger:   { kind: 'tiger', name: 'Tiger', fur: '#f59a3a', dark: '#d97a1e', chest: '#fff3e0', stripe: '#3a2a20', price: 400 },
+    zrabbit:  { kind: 'rabbit', name: 'Rabbit', fur: '#ffffff', dark: '#e3dcea', chest: '#fdf6fb', ear: '#ffc2d6', price: 200 },
+    zsnake:   { kind: 'snake', name: 'Snake', fur: '#7ccf6a', dark: '#5aa94a', chest: '#f3f7c8', price: 300 },
+    zhorse:   { kind: 'horse', name: 'Horse', fur: '#c4855a', dark: '#9a603a', chest: '#f0d2b0', ear: '#f2b8a0', mane: '#5a3b26', snout: '#f0d2b0', price: 350 },
+    zsheep:   { kind: 'sheep', name: 'Sheep', fur: '#ffffff', dark: '#6b5a52', chest: '#fff', face: '#f6e3cf', horn: '#e9c89a', hornLine: '#b98a52', price: 200 },
+    zmonkey:  { kind: 'monkey', name: 'Monkey', fur: '#9a6a44', dark: '#7a5034', chest: '#f3d2b0', face: '#f3d2b0', price: 250 },
+    zrooster: { kind: 'rooster', name: 'Rooster', fur: '#fff6d6', dark: '#f2d47a', chest: '#fffbea', comb: '#ff4d4d', beak: '#ffb02e', t1: '#e8483f', t2: '#3fbf8c', t3: '#f59a3a', price: 200 },
+    zpig:     { kind: 'pig', name: 'Pig', fur: '#ffc2d1', dark: '#f28aa5', chest: '#ffe0e8', snout: '#ff9fb6', price: 200 }
   };
   var COLORS = PETS;
   var SECTIONS = [{ title: '🐶 Dogs', keys: ['sunset', 'honey', 'choco', 'black', 'snow', 'candy'] }, { title: '🐱 Cats', keys: ['catorange', 'catgray', 'catblack'] },
-                  { title: '🐨 Special friends', keys: ['koala', 'capybara', 'peacock', 'panda', 'dragonred', 'dragonjade', 'uniwhite', 'unililac'] }];
+                  { title: '🐨 Special friends', keys: ['koala', 'capybara', 'peacock', 'panda', 'dragonred', 'dragonjade', 'uniwhite', 'unililac'] },
+                  { title: '🧧 Chinese zodiac friends', keys: ['zrat', 'zox', 'ztiger', 'zrabbit', 'zsnake', 'zhorse', 'zsheep', 'zmonkey', 'zrooster', 'zpig'] }];
   var ORDER = SECTIONS.reduce(function (a, x) { return a.concat(x.keys); }, []);
   var STARTERS = ['sunset', 'honey', 'choco'];     // the free first pets are dogs
   var NAMES = ['Mochi', 'Bao', 'Dumpling', 'Peach', 'Biscuit', 'Boba', 'Pudding', 'Nugget', 'Sesame', 'Mango', 'Cookie', 'Panda'];
@@ -50,7 +61,17 @@
     unicorn: { id: 'rainbow', e: '🌈', name: 'Rainbow treat', price: 60, trick: 'flip', full: 10, love: 14, fav: 'unicorn' },
     capybara: { id: 'watermelon', e: '🍉', name: 'Watermelon', price: 30, trick: 'chew', full: 12, love: 9, fav: 'capybara' },
     peacock: { id: 'grapes', e: '🍇', name: 'Grapes', price: 35, trick: 'dance', full: 12, love: 10, fav: 'peacock' },
-    dragon: { id: 'chili', e: '🌶️', name: 'Chili pepper', price: 40, trick: 'jump', full: 12, love: 11, fav: 'dragon' }
+    dragon: { id: 'chili', e: '🌶️', name: 'Chili pepper', price: 40, trick: 'jump', full: 12, love: 11, fav: 'dragon' },
+    rat: { id: 'cheese', e: '🧀', name: 'Cheese', price: 25, trick: 'chew', full: 12, love: 8, fav: 'rat' },
+    ox: { id: 'hay', e: '🌾', name: 'Fresh hay', price: 30, trick: 'chew', full: 14, love: 9, fav: 'ox' },
+    tiger: { id: 'meatbun', e: '🥟', name: 'Dumpling', price: 40, trick: 'jump', full: 12, love: 11, fav: 'tiger' },
+    rabbit: { id: 'lettuce', e: '🥬', name: 'Lettuce', price: 25, trick: 'wiggle', full: 12, love: 8, fav: 'rabbit' },
+    snake: { id: 'egg', e: '🥚', name: 'Egg', price: 35, trick: 'spin', full: 12, love: 10, fav: 'snake' },
+    horse: { id: 'apple', e: '🍎', name: 'Apple', price: 30, trick: 'jump', full: 12, love: 9, fav: 'horse' },
+    sheep: { id: 'clover', e: '🍀', name: 'Clover', price: 25, trick: 'dance', full: 12, love: 8, fav: 'sheep' },
+    monkey: { id: 'banana', e: '🍌', name: 'Banana', price: 30, trick: 'flip', full: 12, love: 9, fav: 'monkey' },
+    rooster: { id: 'corn', e: '🌽', name: 'Corn', price: 25, trick: 'dance', full: 12, love: 8, fav: 'rooster' },
+    pig: { id: 'sweetpotato', e: '🍠', name: 'Sweet potato', price: 30, trick: 'party', full: 14, love: 9, fav: 'pig' }
   };
   var SPECIALS = Object.keys(SPECIAL).map(function (k) { return SPECIAL[k]; });
   var ALLFOODS = FOODS.concat(SPECIALS);
@@ -63,6 +84,7 @@
     woof: { s: '汪汪', t: '汪汪', py: 'wang1 wang1', en: 'woof woof' },
     meow: { s: '喵喵', t: '喵喵', py: 'miao1 miao1', en: 'meow meow' },
     hello: { s: '你好', t: '你好', py: 'ni3 hao3', en: 'hello' },
+    cheer: { s: '加油', t: '加油', py: 'jia1 you2', en: 'you can do it!' },
     yum: { s: '好吃', t: '好吃', py: 'hao3 chi1', en: 'yummy' },
     hungry: { s: '好饿', t: '好餓', py: 'hao3 e4', en: 'so hungry' },
     thanks: { s: '谢谢', t: '謝謝', py: 'xie4 xie5', en: 'thank you' },
@@ -81,7 +103,7 @@
   }
   A.addKibble = function (n) { P.kibble = (P.kibble || 0) + n; save(); return n; };
   A.petDog = function () { var d = dog(); return d ? { color: d.color, name: d.name } : null; };
-  A.petSVG = function (color) { return dogSVG(color); };
+  A.petSVG = function (color, look) { return dogSVG(color, look); };
 
   A.tabs.push({ id: 'pet', icon: '🐾', label: 'Pet', href: '#/pet', order: 35 });
   A.routes.pet = function (p) {
@@ -118,7 +140,7 @@
       ring(100, 150, 40, 28, 26, 8, c.fur) + '<ellipse cx="100" cy="150" rx="42" ry="30" fill="' + c.fur + '"/>' +
       '<ellipse cx="100" cy="158" rx="22" ry="20" fill="' + c.chest + '"/><ellipse cx="80" cy="180" rx="13" ry="9" fill="' + c.chest + '"/><ellipse cx="120" cy="180" rx="13" ry="9" fill="' + c.chest + '"/></g>';
     return '<svg class="pt-svg" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="192" rx="52" ry="7" fill="#000" opacity=".12"/>' +
-      '<g class="pt-wrap"><g class="pt-body">' + body + head + '</g></g>' +
+      '<g class="pt-wrap"><g class="pt-body">' + body + '<!--HEAD-->' + head + '<!--END-->' + '</g></g>' +
       '<text class="pt-food" x="100" y="122" text-anchor="middle" font-size="34"></text>' +
       '<text class="pt-fx pt-fx1" x="142" y="52" font-size="26">❤️</text><text class="pt-fx pt-fx2" x="50" y="64" font-size="22">💕</text><text class="pt-fx pt-fx3" x="100" y="36" font-size="22">✨</text></svg>';
   }
@@ -126,7 +148,7 @@
   /* ---- cats, koala, panda and unicorns (same chibi style, same reactions) ---- */
   function wrapSVG(body, head) {
     return '<svg class="pt-svg" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="192" rx="52" ry="7" fill="#000" opacity=".12"/>' +
-      '<g class="pt-wrap"><g class="pt-body">' + body + head + '</g></g>' +
+      '<g class="pt-wrap"><g class="pt-body">' + body + '<!--HEAD-->' + head + '<!--END-->' + '</g></g>' +
       '<text class="pt-food" x="100" y="122" text-anchor="middle" font-size="34"></text>' +
       '<text class="pt-fx pt-fx1" x="142" y="52" font-size="26">❤️</text><text class="pt-fx pt-fx2" x="50" y="64" font-size="22">💕</text><text class="pt-fx pt-fx3" x="100" y="36" font-size="22">✨</text></svg>';
   }
@@ -310,12 +332,127 @@
     var body = snakeBody(c);
     return wrapSVG(body, head);
   }
-  // one call for every species
-  function dogSVG(key) {
-    var c = PETS[key] || PETS.sunset, k = c.kind || 'dog';
-    return k === 'cat' ? catArt(c) : k === 'koala' ? koalaArt(c) : k === 'panda' ? pandaArt(c) : k === 'unicorn' ? unicornArt(c) :
-      k === 'capybara' ? capybaraArt(c) : k === 'peacock' ? peacockArt(c) : k === 'dragon' ? dragonArt(c) : dogArt(key);
+  /* ---- Chinese zodiac friends (2026-11-27): rat, ox, tiger, rabbit, snake, horse, sheep, monkey, rooster, pig ---- */
+  function headG(inner, s) { return '<g transform="translate(100 98) scale(' + (s || 1.26) + ') translate(-100 -85)">' + inner + '</g>'; }
+  function bodyG(inner) { return '<g transform="translate(100 168) scale(.72) translate(-100 -150)">' + inner + '</g>'; }
+  function el(cx, cy, rx, ry, f, extra) { return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + f + '"' + (extra || '') + '/>'; }
+  function blush(y) { return el(70, y || 97, 8, 5, '#ff9fb0', ' opacity=".55"') + el(130, y || 97, 8, 5, '#ff9fb0', ' opacity=".55"'); }
+  function smile(y, col) { y = y || 99; return '<path class="pt-smile" d="M100 ' + y + ' Q100 ' + (y + 7) + ' 93 ' + (y + 6) + ' M100 ' + y + ' Q100 ' + (y + 7) + ' 107 ' + (y + 6) + '" stroke="' + (col || '#3a2620') + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>'; }
+  function plainBody(c, feet, extra) {
+    return el(100, 152, 42, 31, c.fur) + el(100, 160, 23, 20, c.chest) + (extra || '') + el(78, 182, 14, 9, feet || c.dark) + el(122, 182, 14, 9, feet || c.dark);
   }
+  function ratArt(c) {
+    var head = '<g class="pt-earL">' + el(60, 54, 22, 21, c.fur) + el(60, 55, 14, 13, c.ear) + '</g><g class="pt-earR">' + el(140, 54, 22, 21, c.fur) + el(140, 55, 14, 13, c.ear) + '</g>' +
+      el(100, 88, 43, 37, c.fur) + el(100, 100, 18, 12, c.chest) + eye(82) + eye(118) + blush(96) +
+      '<path d="M84 96 L64 92 M84 100 L64 102 M116 96 L136 92 M116 100 L136 102" stroke="' + c.dark + '" stroke-width="1.6" stroke-linecap="round"/>' +
+      el(100, 93, 5.5, 4, '#ff7f9b') + smile(97) + MOUTH;
+    var body = '<g class="pt-tail"><path d="M136 160 Q176 168 172 136 Q168 116 150 124" fill="none" stroke="' + c.ear + '" stroke-width="6" stroke-linecap="round"/></g>' + plainBody(c, c.ear);
+    return wrapSVG(bodyG(body), headG(head));
+  }
+  function oxArt(c) {
+    var head = '<path d="M66 60 Q50 54 50 36 Q60 46 74 50Z" fill="' + c.horn + '" stroke="' + c.hornLine + '" stroke-width="2" stroke-linejoin="round"/><path d="M134 60 Q150 54 150 36 Q140 46 126 50Z" fill="' + c.horn + '" stroke="' + c.hornLine + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<g class="pt-earL">' + el(54, 78, 15, 8, c.fur, ' transform="rotate(-20 54 78)"') + el(54, 78, 9, 4.5, c.ear, ' transform="rotate(-20 54 78)"') + '</g><g class="pt-earR">' + el(146, 78, 15, 8, c.fur, ' transform="rotate(20 146 78)"') + el(146, 78, 9, 4.5, c.ear, ' transform="rotate(20 146 78)"') + '</g>' +
+      el(100, 86, 42, 37, c.fur) + el(80, 64, 15, 10, c.patch, ' transform="rotate(-15 80 64)"') + eye(82) + eye(118) +
+      el(100, 104, 27, 15, c.snout) + el(91, 102, 3.4, 2.6, '#7a3b3b') + el(109, 102, 3.4, 2.6, '#7a3b3b') + blush(92) + smile(107, '#7a3b3b');
+    var body = '<g class="pt-tail"><path d="M140 150 Q166 150 160 126" fill="none" stroke="' + c.fur + '" stroke-width="5" stroke-linecap="round"/>' + el(160, 124, 5, 7, c.patch) + '</g>' +
+      plainBody(c, c.patch, el(122, 140, 13, 9, c.patch));
+    return wrapSVG(bodyG(body), headG(head));
+  }
+  function tigerArt(c) {
+    var S = c.stripe;
+    var head = '<g class="pt-earL">' + el(64, 56, 15, 14, c.fur) + el(64, 57, 8, 7, '#fff') + '</g><g class="pt-earR">' + el(136, 56, 15, 14, c.fur) + el(136, 57, 8, 7, '#fff') + '</g>' +
+      el(100, 88, 44, 38, c.fur) +
+      '<path d="M90 58 H110 M92 65 H108 M90 72 H110 M100 58 V72" stroke="' + S + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M57 80 L68 83 M56 90 L67 90 M143 80 L132 83 M144 90 L133 90" stroke="' + S + '" stroke-width="3" stroke-linecap="round"/>' +
+      el(91, 100, 11, 9, c.chest) + el(109, 100, 11, 9, c.chest) + eye(82) + eye(118) + blush(96) + el(100, 94, 6, 4.2, '#e56a7a') + smile(98) + MOUTH;
+    var body = '<g class="pt-tail"><path d="M138 152 Q170 156 168 124" fill="none" stroke="' + c.fur + '" stroke-width="9" stroke-linecap="round"/><path d="M160 146 l8 -3 M166 134 l7 0" stroke="' + S + '" stroke-width="3" stroke-linecap="round"/></g>' +
+      plainBody(c, c.chest, '<path d="M66 140 l10 4 M64 152 l10 2 M134 140 l-10 4 M136 152 l-10 2" stroke="' + S + '" stroke-width="3" stroke-linecap="round"/>');
+    return wrapSVG(bodyG(body), headG(head));
+  }
+  function rabbitArt(c) {
+    var head = '<g class="pt-earL">' + el(82, 34, 11, 30, c.fur, ' transform="rotate(-10 82 34)"') + el(82, 36, 6, 22, c.ear, ' transform="rotate(-10 82 36)"') + '</g>' +
+      '<g class="pt-earR">' + el(118, 34, 11, 30, c.fur, ' transform="rotate(10 118 34)"') + el(118, 36, 6, 22, c.ear, ' transform="rotate(10 118 36)"') + '</g>' +
+      el(100, 88, 43, 37, c.fur) + eye(82) + eye(118) + blush(96) + '<path d="M96 92 L104 92 L100 96Z" fill="#ff8fb0" stroke="#ff8fb0" stroke-width="2" stroke-linejoin="round"/>' +
+      '<rect x="96.5" y="102" width="7" height="6" rx="1.5" fill="#fff" stroke="#d9c9d6" stroke-width="1"/>' + smile(96, '#8a5a6a') + MOUTH;
+    var body = '<g class="pt-tail"><circle cx="146" cy="160" r="11" fill="#fff"/><circle cx="143" cy="157" r="4" fill="' + c.dark + '" opacity=".5"/></g>' + plainBody(c, c.dark);
+    return wrapSVG(bodyG(body), headG(head));
+  }
+  function snakeArt(c) {
+    var head = el(100, 88, 42, 34, c.fur) + el(76, 66, 6, 4, c.dark) + el(124, 66, 6, 4, c.dark) + el(100, 60, 5, 3.5, c.dark) + eye(82) + eye(118) + blush(96) +
+      el(94, 92, 1.6, 1.6, c.dark) + el(106, 92, 1.6, 1.6, c.dark) + smile(97) + '<g class="pt-open"><path d="M100 104 L100 114 M100 114 L96 119 M100 114 L104 119" stroke="#e0455a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>';
+    var body = '<g class="pt-tail"><path d="M146 176 Q172 170 166 150 Q162 140 170 134" fill="none" stroke="' + c.fur + '" stroke-width="10" stroke-linecap="round"/></g>' +
+      el(100, 180, 52, 14, c.fur) + el(100, 182, 40, 7, c.chest) + el(100, 164, 44, 13, c.dark) + el(100, 162, 42, 12, c.fur) + el(100, 165, 32, 6, c.chest) +
+      el(100, 147, 34, 12, c.fur) + el(100, 150, 24, 5, c.chest) + el(80, 178, 4, 3, c.dark) + el(122, 162, 4, 3, c.dark);
+    return wrapSVG(bodyG(body), headG(head, 1.18));
+  }
+  function horseArt(c) {
+    var head = '<g class="pt-earL"><path d="M66 60 L62 30 L86 48 Z" fill="' + c.fur + '" stroke="' + c.dark + '" stroke-width="2" stroke-linejoin="round"/><path d="M68 54 L66 38 L79 49 Z" fill="' + c.ear + '"/></g>' +
+      '<g class="pt-earR"><path d="M134 60 L138 30 L114 48 Z" fill="' + c.fur + '" stroke="' + c.dark + '" stroke-width="2" stroke-linejoin="round"/><path d="M132 54 L134 38 L121 49 Z" fill="' + c.ear + '"/></g>' +
+      el(100, 86, 42, 37, c.fur) + '<circle cx="88" cy="54" r="10" fill="' + c.mane + '"/><circle cx="100" cy="50" r="11" fill="' + c.mane + '"/><circle cx="112" cy="54" r="10" fill="' + c.mane + '"/><circle cx="100" cy="62" r="8" fill="' + c.mane + '"/>' +
+      el(100, 70, 4, 6, '#fff', ' opacity=".9"') + eye(82) + eye(118) + el(100, 104, 25, 15, c.snout) + el(91, 102, 3.2, 2.4, c.dark) + el(109, 102, 3.2, 2.4, c.dark) + blush(92) + smile(107, '#5a3b26');
+    var body = '<g class="pt-tail"><path d="M142 150 Q190 150 180 112" fill="none" stroke="' + c.mane + '" stroke-width="12" stroke-linecap="round"/><path d="M142 158 Q184 162 178 128" fill="none" stroke="' + c.mane + '" stroke-width="8" stroke-linecap="round"/></g>' + plainBody(c, c.mane);
+    return wrapSVG(bodyG(body), headG(head));
+  }
+  function sheepArt(c) {
+    var head = '<g class="pt-earL">' + el(54, 86, 14, 7, c.face, ' transform="rotate(20 54 86)"') + '</g><g class="pt-earR">' + el(146, 86, 14, 7, c.face, ' transform="rotate(-20 146 86)"') + '</g>' +
+      ring(100, 80, 40, 34, 16, 13, c.fur) + el(100, 80, 40, 34, c.fur) +
+      '<circle cx="64" cy="70" r="11" fill="' + c.horn + '"/><path d="M64 70 m-6 0 a6 6 0 1 0 6 -6" fill="none" stroke="' + c.hornLine + '" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle cx="136" cy="70" r="11" fill="' + c.horn + '"/><path d="M136 70 m6 0 a6 6 0 1 1 -6 -6" fill="none" stroke="' + c.hornLine + '" stroke-width="2.4" stroke-linecap="round"/>' +
+      el(100, 92, 32, 28, c.face) + ring(100, 66, 18, 6, 6, 7, c.fur) + eye(86) + eye(114) + blush(100) + el(100, 98, 5, 3.4, '#9a6a5a') + smile(101, '#7a4a3a') + MOUTH;
+    var body = '<g class="pt-tail"><circle cx="146" cy="146" r="9" fill="' + c.fur + '"/></g>' + ring(100, 150, 40, 28, 18, 10, c.fur) + el(100, 152, 42, 30, c.fur) + el(100, 160, 20, 16, c.face) +
+      el(78, 182, 10, 9, c.dark) + el(122, 182, 10, 9, c.dark);
+    return wrapSVG(bodyG(body), headG(head));
+  }
+  function monkeyArt(c) {
+    var head = '<g class="pt-earL"><circle cx="54" cy="86" r="15" fill="' + c.fur + '"/><circle cx="54" cy="86" r="9" fill="' + c.face + '"/></g><g class="pt-earR"><circle cx="146" cy="86" r="15" fill="' + c.fur + '"/><circle cx="146" cy="86" r="9" fill="' + c.face + '"/></g>' +
+      el(100, 86, 43, 37, c.fur) + '<path d="M70 70 Q69 60 78 60 Q100 56 100 70 Q100 56 122 60 Q131 60 130 70 Q138 96 100 116 Q62 96 70 70Z" fill="' + c.face + '"/>' +
+      eye(84) + eye(116) + blush(98) + el(96, 96, 1.8, 1.4, '#7a5034') + el(104, 96, 1.8, 1.4, '#7a5034') + smile(100, '#7a5034') + MOUTH + '<path d="M96 52 Q100 42 106 48" stroke="' + c.fur + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    var body = '<g class="pt-tail"><path d="M140 160 Q178 162 172 132 Q168 116 156 124 Q150 130 158 134" fill="none" stroke="' + c.fur + '" stroke-width="6" stroke-linecap="round"/></g>' + plainBody(c, c.face);
+    return wrapSVG(bodyG(body), headG(head));
+  }
+  function roosterArt(c) {
+    var head = '<g class="pt-earL"><circle cx="88" cy="50" r="9" fill="' + c.comb + '"/><circle cx="100" cy="45" r="11" fill="' + c.comb + '"/><circle cx="112" cy="50" r="9" fill="' + c.comb + '"/></g>' +
+      el(100, 88, 42, 37, c.fur) + eye(82) + eye(118) + blush(97) +
+      '<path d="M90 92 L110 92 L100 104Z" fill="' + c.beak + '" stroke="' + c.beak + '" stroke-width="3" stroke-linejoin="round"/>' + el(100, 112, 5, 6, c.comb) +
+      '<g class="pt-open">' + el(100, 98, 5, 3, '#c0392b') + '</g>';
+    var body = '<g class="pt-tail"><path d="M136 146 Q170 120 160 100" fill="none" stroke="' + c.t1 + '" stroke-width="10" stroke-linecap="round"/><path d="M138 152 Q178 136 176 112" fill="none" stroke="' + c.t2 + '" stroke-width="9" stroke-linecap="round"/><path d="M138 160 Q178 158 184 134" fill="none" stroke="' + c.t3 + '" stroke-width="8" stroke-linecap="round"/></g>' +
+      el(100, 152, 40, 31, c.fur) + el(62, 150, 12, 20, c.dark, ' transform="rotate(15 62 150)"') + el(138, 150, 12, 20, c.dark, ' transform="rotate(-15 138 150)"') + el(100, 160, 22, 18, c.chest) +
+      '<path d="M84 180 v10 M78 192 l6 -2 l6 2 M116 180 v10 M110 192 l6 -2 l6 2" stroke="' + c.beak + '" stroke-width="4" stroke-linecap="round" fill="none"/>';
+    return wrapSVG(bodyG(body), headG(head));
+  }
+  function pigArt(c) {
+    var head = '<g class="pt-earL"><path d="M66 62 L60 38 L86 52Z" fill="' + c.fur + '" stroke="' + c.dark + '" stroke-width="2" stroke-linejoin="round"/></g><g class="pt-earR"><path d="M134 62 L140 38 L114 52Z" fill="' + c.fur + '" stroke="' + c.dark + '" stroke-width="2" stroke-linejoin="round"/></g>' +
+      el(100, 88, 44, 38, c.fur) + eye(80) + eye(120) + blush(98) + el(100, 98, 16, 11, c.snout) + el(94, 98, 3, 4.2, '#c25c7a') + el(106, 98, 3, 4.2, '#c25c7a') +
+      '<path class="pt-smile" d="M93 112 Q100 117 107 112" stroke="#c25c7a" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    var body = '<g class="pt-tail"><path d="M142 150 q12 -4 10 -12 q-2 -8 -9 -4 q-6 6 4 8 q10 0 12 -8" fill="none" stroke="' + c.dark + '" stroke-width="3.5" stroke-linecap="round"/></g>' + plainBody(c, c.dark);
+    return wrapSVG(bodyG(body), headG(head));
+  }
+
+  /* ---- little front paws that wave (2026-11-28). Drawn after the head, starting just under the chin; they rotate from the shoulder.
+     Birds, the snake and the dragons keep their own shapes (no paws). ---- */
+  var PAWLESS = { peacock: 1, dragon: 1, snake: 1, rooster: 1 };
+  function paws(c, k) {
+    if (PAWLESS[k]) return '';
+    var fur = k === 'panda' ? '#2a2a30' : k === 'sheep' ? c.face : c.fur;
+    var line = k === 'panda' ? '#15151a' : (c.dark || 'rgba(0,0,0,.25)');
+    var tip = k === 'unicorn' ? '#ffd54a' : k === 'panda' ? '#3a3a42' : k === 'sheep' ? c.dark : (c.chest || c.fur);
+    function arm(cls, x) {
+      return '<g class="' + cls + '"><rect x="' + (x - 8.5) + '" y="148" width="17" height="30" rx="8.5" fill="' + fur + '" stroke="' + line + '" stroke-width="1.6"/><ellipse cx="' + x + '" cy="173" rx="8" ry="6" fill="' + tip + '" stroke="' + line + '" stroke-width="1.2"/>' +
+        '<path d="M' + (x - 3) + ' 174 v3 M' + (x + 3) + ' 174 v3" stroke="' + (k === 'panda' ? '#55555e' : 'rgba(0,0,0,.18)') + '" stroke-width="1.3" stroke-linecap="round"/></g>';
+    }
+    return arm('pt-armL', 77) + arm('pt-armR', 123);
+  }
+  // one call for every species
+  function dogSVG(key, look) {
+    var c = PETS[key] || PETS.sunset, k = c.kind || 'dog';
+    var svg = k === 'cat' ? catArt(c) : k === 'koala' ? koalaArt(c) : k === 'panda' ? pandaArt(c) : k === 'unicorn' ? unicornArt(c) :
+      k === 'capybara' ? capybaraArt(c) : k === 'peacock' ? peacockArt(c) : k === 'dragon' ? dragonArt(c) :
+      k === 'rat' ? ratArt(c) : k === 'ox' ? oxArt(c) : k === 'tiger' ? tigerArt(c) : k === 'rabbit' ? rabbitArt(c) : k === 'snake' ? snakeArt(c) :
+      k === 'horse' ? horseArt(c) : k === 'sheep' ? sheepArt(c) : k === 'monkey' ? monkeyArt(c) : k === 'rooster' ? roosterArt(c) : k === 'pig' ? pigArt(c) : dogArt(key);
+    return svg.replace('<!--HEAD-->', '').replace('<!--END-->', paws(c, k));
+  }
+  var ZODIAC_ZH = { zrat: '鼠', zox: '牛', ztiger: '虎', zrabbit: '兔', zsnake: '蛇', zhorse: '马', zsheep: '羊', zmonkey: '猴', zrooster: '鸡', zpig: '猪' };
+  function petLabel(k) { return PETS[k].name + (ZODIAC_ZH[k] ? ' ' + ZODIAC_ZH[k] : ''); }
   function say(k) { var w = SAY[k], t = A.script() === 't'; return '<b>' + esc(t ? w.t : w.s) + '</b> ' + A.pinyinHTML(w.py, null, 'sm') + ' <i>' + esc(w.en) + '</i>'; }
 
   /* ---------------- adoption (first run) ---------------- */
@@ -350,7 +487,7 @@
   var timers = [], busy = false;
   function clearTimers() { timers.forEach(clearTimeout); timers = []; busy = false; }
   function tm(fn, ms) { timers.push(setTimeout(fn, ms)); }
-  function petIcon(d) { return { dog: '🐶', cat: '🐱', koala: '🐨', panda: '🐼', unicorn: '🦄', capybara: '🦫', peacock: '🦚', dragon: '🐉' }[kindOf(d)] || '🐾'; }
+  function petIcon(d) { return { dog: '🐶', cat: '🐱', koala: '🐨', panda: '🐼', unicorn: '🦄', capybara: '🦫', peacock: '🦚', dragon: '🐉', rat: '🐭', ox: '🐮', tiger: '🐯', rabbit: '🐰', snake: '🐍', horse: '🐴', sheep: '🐑', monkey: '🐵', rooster: '🐓', pig: '🐷' }[kindOf(d)] || '🐾'; }
   function level(d) { return Math.min(10, 1 + Math.floor((d.love || 0) / 20)); }
   function mood(d) { return d.full >= 70 ? 'Full and happy!' : d.full >= 40 ? 'Doing great!' : 'Tummy rumbling... a snack would be wonderful! 🥣'; }
 
@@ -366,7 +503,7 @@
   function goalLine() {
     if (!P.goal || P.dogs.some(function (x) { return x.color === P.goal; })) return '';
     var c = COLORS[P.goal], have = A.wallet().bal + A.wallet().gold * A.goldWorth, pct = Math.min(100, Math.round(have / c.price * 100));
-    return '<button class="pt-goal" data-go="#/pet/dogs">⭐ Saving for ' + esc(c.name) + ': <b>' + pct + '%</b><span class="pt-bar"><i style="width:' + pct + '%"></i></span></button>';
+    return '<button class="pt-goal" data-go="#/pet/dogs">⭐ Saving for ' + esc(petLabel(P.goal)) + ': <b>' + pct + '%</b><span class="pt-bar"><i style="width:' + pct + '%"></i></span></button>';
   }
   function header(mode) {
     var d = dog();
@@ -401,7 +538,7 @@
     if (d.full < 40) speak('hungry');
   }
 
-  var SAYID = { woof: 'PET-01', meow: 'PET-02', hello: 'PET-03', yum: 'PET-04', hungry: 'PET-05', thanks: 'PET-06', love: 'PET-07' };
+  var SAYID = { woof: 'PET-01', meow: 'PET-02', hello: 'PET-03', yum: 'PET-04', hungry: 'PET-05', thanks: 'PET-06', love: 'PET-07', cheer: 'PET-08' };
   function speak(k, ms) {
     var b = document.getElementById('ptbubble'); if (!b) return;
     b.innerHTML = say(k); b.hidden = false;
@@ -419,10 +556,13 @@
     st.className = 'pt-stage pt-r-idle' + (d.full < 40 ? ' pt-hungry' : '');
     busy = false;
   }
+  // taps take turns (Oscar 2026-11-28): 1st tap waves hello, 2nd tap both paws up, 3rd tap a jump, then it starts again
+  var tapN = 0, TAPS = [['wiggle', 1500, 'hi'], ['yay', 1700, 'love'], ['jump', 2000, 'cheer']];
   function pet(d) {
-    busy = true; FX.pop(); setClass('wiggle'); speak(kindOf(d) === 'dog' ? 'woof' : kindOf(d) === 'cat' ? 'meow' : 'hello', 1800);
+    var t = TAPS[tapN++ % TAPS.length];
+    busy = true; FX.pop(); setClass(t[0]); speak(t[2] !== 'hi' ? t[2] : kindOf(d) === 'dog' ? 'woof' : kindOf(d) === 'cat' ? 'meow' : 'hello', 1800);
     d.love = (d.love || 0) + 0;   // tapping is just for fun: it never pays, so there is nothing to farm
-    tm(function () { idle(d); }, 1500);
+    tm(function () { idle(d); }, t[1]);
   }
   var TRICK_MS = { chew: 2800, wiggle: 1800, spin: 2000, dance: 3800, jump: 2400, party: 4200, flip: 2600 };
   function give(d, id) {
@@ -434,7 +574,8 @@
     var st = setClass(f.trick); st.querySelector('.pt-food').textContent = f.e;
     FX.pop(); speak('yum', 1800);
     if (f.trick === 'party' || f.trick === 'flip') { FX.fanfare(); FX.confetti({ kind: 'big' }); } else if (f.trick === 'dance' || f.trick === 'jump') { FX.ding(); }
-    tm(function () { speak(level(d) > lv0 ? 'love' : 'thanks', 2200); }, 1300);
+    // when it says thank you / I love you, the paws join in: a wave or both paws up (picked at random)
+    tm(function () { var g = document.getElementById('ptstage'); if (g) g.classList.add(Math.random() < .5 ? 'pt-p-wave' : 'pt-p-up'); speak(level(d) > lv0 ? 'love' : 'thanks', 2200); }, 1300);
     var full = document.getElementById('ptfull'), love = document.getElementById('ptlove');
     if (full) full.style.width = Math.round(d.full) + '%';
     if (love) love.style.width = (level(d) >= 10 ? 100 : ((d.love || 0) % 20) * 5) + '%';
@@ -478,7 +619,7 @@
       var pct = Math.min(100, Math.round(have / c.price * 100)), ok = have >= c.price;
       var action = owned ? (owned.id === P.cur ? '<span class="pt-here">✓ With you now</span>' : '<button class="btn" data-switch="' + owned.id + '">Play with ' + esc(owned.name) + '</button>')
         : '<span class="pt-bar"><i style="width:' + pct + '%"></i></span><div class="pt-prow"><b>⭐ ' + c.price + '</b>' + (ok ? '<button class="btn primary" data-adopt="' + k + '">Adopt!</button>' : '<button class="btn' + (P.goal === k ? ' on' : '') + '" data-goal="' + k + '">' + (P.goal === k ? '⭐ My goal' : 'Save for this') + '</button>') + '</div>' + (ok ? '' : '<small>' + (c.price - have) + ' more ⭐ to go</small>');
-      return '<div class="pt-dcard' + (owned ? ' owned' : '') + '"><span class="pt-mini pt-r-idle">' + dogSVG(k) + '</span><b>' + esc(c.name) + '</b>' + (owned ? '<small>' + esc(owned.name) + '</small>' : '') + action + '</div>';
+      return '<div class="pt-dcard' + (owned ? ' owned' : '') + '"><span class="pt-mini pt-r-idle">' + dogSVG(k) + '</span><b>' + esc(petLabel(k)) + '</b>' + (owned ? '<small>' + esc(owned.name) + '</small>' : '') + action + '</div>';
     }
     app.innerHTML =
       '<div class="screen has-tabs">' + header('dogs') +
@@ -496,7 +637,7 @@
   function nameAndAdopt(k) {
     var c = COLORS[k], el = document.createElement('div');
     el.className = 'win pt-name-overlay';
-    el.innerHTML = '<div class="wincard"><div class="win-emoji"><span class="pt-mini pt-r-idle">' + dogSVG(k) + '</span></div><div class="win-title">Adopt ' + esc(c.name) + '!</div>' +
+    el.innerHTML = '<div class="wincard"><div class="win-emoji"><span class="pt-mini pt-r-idle">' + dogSVG(k) + '</span></div><div class="win-title">Adopt ' + esc(petLabel(k)) + '!</div>' +
       '<label class="pt-namebox">Name your new friend <input id="ptn2" maxlength="12" autocomplete="off" value="' + esc(pickName()) + '"></label>' +
       '<div class="win-btns"><button class="btn primary" id="ptok">🐾 Adopt for ⭐ ' + c.price + '</button><button class="btn" id="ptno">Not yet</button></div></div>';
     document.body.appendChild(el);

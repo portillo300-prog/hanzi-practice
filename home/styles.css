@@ -1048,3 +1048,24 @@ body {
 
 .pt-fav { color: #e8478b; font-size: 13px; font-weight: 800; margin-left: 6px; }
 #ptstore .section-title { margin-top: 14px; }
+/* long lesson titles (Lesson 8: 月亮会不会跟人走) wrap instead of running off a phone screen, 2026-11-27 */
+.lesson-card .zh .wordrow, .lesson-head .zh .wordrow { flex-wrap: wrap; justify-content: center; max-width: 100%; row-gap: .08em; }
+.lesson-card .zh, .lesson-head .zh { max-width: 100%; }
+.lesson-card .pinyin, .lesson-head .pinyin { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; white-space: normal; column-gap: .3em; }
+/* waving paws (2026-11-28): rotate from the shoulder. Taps take turns (wave, paws up, jump); after a snack a wave or paws up. Copied into the Canvas hubs by zh-practice-hub/build.py. */
+.pt-armL { transform-origin: 77px 154px; } .pt-armR { transform-origin: 123px 154px; }
+.pt-r-wiggle .pt-armR { animation: pt-waveR .45s ease-in-out 4; }
+.pt-r-chew .pt-armR { animation: pt-holdR 2.6s ease-in-out forwards; } .pt-r-chew .pt-armL { animation: pt-holdL 2.6s ease-in-out forwards; }
+@keyframes pt-hi { 0%, 76%, 100% { transform: rotate(0); } 80% { transform: rotate(-150deg); } 83% { transform: rotate(-125deg); } 86% { transform: rotate(-150deg); } 89% { transform: rotate(-125deg); } 92% { transform: rotate(-148deg); } }
+@keyframes pt-waveR { 0%, 100% { transform: rotate(-150deg); } 50% { transform: rotate(-122deg); } }
+@keyframes pt-waveL { 0%, 100% { transform: rotate(150deg); } 50% { transform: rotate(122deg); } }
+@keyframes pt-upR { 0%, 100% { transform: rotate(0); } 40%, 60% { transform: rotate(-155deg); } }
+@keyframes pt-upL { 0%, 100% { transform: rotate(0); } 40%, 60% { transform: rotate(155deg); } }
+@keyframes pt-holdR { 0% { transform: rotate(0); } 15%, 85% { transform: rotate(35deg); } 100% { transform: rotate(0); } }
+@keyframes pt-holdL { 0% { transform: rotate(0); } 15%, 85% { transform: rotate(-35deg); } 100% { transform: rotate(0); } }
+.pt-r-yay .pt-armR { animation: pt-upR 1.5s ease-in-out 1; } .pt-r-yay .pt-armL { animation: pt-upL 1.5s ease-in-out 1; }
+.pt-r-yay .pt-wrap { animation: pt-yayk .5s ease-in-out 3; }
+@keyframes pt-yayk { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.pt-p-wave .pt-armR { animation: pt-waveR .45s ease-in-out 4; }
+.pt-p-up .pt-armR { animation: pt-upR 1.6s ease-in-out 1; } .pt-p-up .pt-armL { animation: pt-upL 1.6s ease-in-out 1; }
+@media (prefers-reduced-motion: reduce) { .pt-armL, .pt-armR { animation: none !important; } }
