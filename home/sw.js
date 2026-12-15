@@ -1,6 +1,6 @@
 // Offline engine: saves the whole app on first open, then serves it from the device.
 // When online, it quietly refreshes the saved copy so new words show up on the next open.
-const VERSION = 'b704413eeb';
+const VERSION = '786fbee763';
 const CACHE = 'hanzi-' + VERSION;
 const ASSETS = [
   './',
@@ -44,7 +44,6 @@ const ASSETS = [
   './audio/FB-07.m4a',
   './audio/FB-10.m4a',
   './audio/FB-11.m4a',
-  './audio/WD-X-xiyifu.m4a',
   './audio/FB-12.m4a',
   './audio/FB-16.m4a',
   './audio/FB-17.m4a',
@@ -1155,8 +1154,12 @@ const ASSETS = [
   './adv/audio/L5_04.m4a',
   './adv/audio/L5_05.m4a',
   './adv/audio/L5_06.m4a',
-  './adv/audio/L5_07.m4a',
-  './adv/audio/L5_08.m4a',
+  './adv/audio/L5_07.cook.m4a',
+  './adv/audio/L5_07.fruit.m4a',
+  './adv/audio/L5_07.toy.m4a',
+  './adv/audio/L5_08.cook.m4a',
+  './adv/audio/L5_08.fruit.m4a',
+  './adv/audio/L5_08.toy.m4a',
   './adv/audio/L5_09.m4a',
   './adv/audio/L5_10.m4a',
   './adv/audio/L5_11.m4a',

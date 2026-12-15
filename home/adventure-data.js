@@ -7,20 +7,20 @@ window.ADV = {
     { id: 'l6', lesson: 6, s: '我会做的事', t: '我會做的事', py: 'wo3 hui4 zuo4 de5 shi4', en: 'Things I Can Do', pic: 'hero_wash' }
   ],
   people: {
-    hero: { s: '我', t: '我', py: 'wo3', h: 128 },
-    mama: { s: '妈妈', t: '媽媽', py: 'ma1 ma5', h: 168, img: 'mama_stand', talk: 'mama_talk' },
-    baba: { s: '爸爸', t: '爸爸', py: 'ba4 ba5', h: 174, img: 'baba_map', talk: 'baba_fist' },
-    gege: { s: '哥哥', t: '哥哥', py: 'ge1 ge5', h: 138, img: 'boy_stand', talk: 'boy_cheer' },
-    jiejie: { s: '姐姐', t: '姐姐', py: 'jie3 jie5', h: 150, img: 'jie_stand', talk: 'jie_stand' },
-    yun: { s: '云云', t: '雲雲', py: 'yun2 yun2', h: 118, img: 'yun_stand', talk: 'yun_hug' },
-    cook: { s: '面包叔叔', t: '麵包叔叔', py: 'mian4 bao1 shu1 shu5', h: 168, img: 'cook_stand', talk: 'cook_tray' },
-    fruit: { s: '水果爷爷', t: '水果爺爺', py: 'shui3 guo3 ye2 ye5', h: 166, img: 'fruit_thumb', talk: 'fruit_basket' },
-    toy: { s: '玩具叔叔', t: '玩具叔叔', py: 'wan2 ju4 shu1 shu5', h: 172, img: 'toy_wave', talk: 'toy_hold' },
+    hero: { s: '我', t: '我', py: 'wo3', h: 128, kind: 'girl' },
+    mama: { s: '妈妈', t: '媽媽', py: 'ma1 ma5', h: 168, kind: 'woman', img: 'mama_stand', talk: 'mama_talk' },
+    baba: { s: '爸爸', t: '爸爸', py: 'ba4 ba5', h: 174, kind: 'man', img: 'baba_map', talk: 'baba_fist' },
+    gege: { s: '哥哥', t: '哥哥', py: 'ge1 ge5', h: 138, kind: 'boy', img: 'boy_stand', talk: 'boy_cheer' },
+    jiejie: { s: '姐姐', t: '姐姐', py: 'jie3 jie5', h: 150, kind: 'girl', img: 'jie_stand', talk: 'jie_stand' },
+    yun: { s: '云云', t: '雲雲', py: 'yun2 yun2', h: 118, kind: 'girl', img: 'yun_stand', talk: 'yun_hug' },
+    cook: { s: '面包叔叔', t: '麵包叔叔', py: 'mian4 bao1 shu1 shu5', h: 168, kind: 'man', img: 'cook_stand', talk: 'cook_tray' },
+    fruit: { s: '水果爷爷', t: '水果爺爺', py: 'shui3 guo3 ye2 ye5', h: 166, kind: 'old man', img: 'fruit_thumb', talk: 'fruit_basket' },
+    toy: { s: '玩具叔叔', t: '玩具叔叔', py: 'wan2 ju4 shu1 shu5', h: 172, kind: 'man', img: 'toy_wave', talk: 'toy_hold' },
     /* level 6 (inside the house: bigger people) */
-    mama6: { s: '妈妈', t: '媽媽', py: 'ma1 ma5', h: 318, img: 'mama_explain', talk: 'mama_explain' },
-    baba6: { s: '爸爸', t: '爸爸', py: 'ba4 ba5', h: 335, img: 'baba_clap', talk: 'baba_clap' },
-    gege6: { s: '哥哥', t: '哥哥', py: 'ge1 ge5', h: 275, img: 'boy_stand', talk: 'boy_wink' },
-    miao: { s: '苗苗', t: '苗苗', py: 'miao2 miao5', h: 248, img: 'miao_wave', talk: 'miao_wave' }
+    mama6: { s: '妈妈', t: '媽媽', py: 'ma1 ma5', h: 318, kind: 'woman', img: 'mama_explain', talk: 'mama_explain' },
+    baba6: { s: '爸爸', t: '爸爸', py: 'ba4 ba5', h: 335, kind: 'man', img: 'baba_clap', talk: 'baba_clap' },
+    gege6: { s: '哥哥', t: '哥哥', py: 'ge1 ge5', h: 275, kind: 'boy', img: 'boy_stand', talk: 'boy_wink' },
+    miao: { s: '苗苗', t: '苗苗', py: 'miao2 miao5', h: 248, kind: 'girl', img: 'miao_wave', talk: 'miao_wave' }
   },
   lines: {
     L5_01: { s: '今天是云云的生日！', t: '今天是雲雲的生日！', py: 'jin1 tian1 shi4 yun2 yun2 de5 sheng1 ri4', en: "Today is Yunyun's birthday!" },
@@ -126,5 +126,5 @@ window.ADV = {
     myroom: { s: '我的房间', t: '我的房間' }, cathungry: { s: '小猫饿了', t: '小貓餓了' }, coming: { s: '苗苗来了', t: '苗苗來了' },
     mao1: { s: '猫', t: '貓' }, mao2: { s: '毛', t: '毛' }, list: { s: '我会做的事', t: '我會做的事' }, alot: { s: '真不少', t: '真不少' }
   },
-  audio: {"L5_01":1,"L5_02":1,"L5_03":1,"L5_04":1,"L5_05":1,"L5_06":1,"L5_07":1,"L5_08":1,"L5_09":1,"L5_10":1,"L5_11":1,"L5_12":1,"L5_13":1,"L5_14":1,"L5_15":1,"L5_16":1,"L6_01":1,"L6_02":1,"L6_03":1,"L6_04":1,"L6_05":1,"L6_06":1,"L6_07":1,"L6_08":1,"L6_09":1,"L6_10":1,"L6_11":1,"L6_12":1,"L6_13":1,"L6_14":1,"L6_15":1,"L6_16":1,"L6_17":1,"L6_18":1,"L6_20":1,"L6_21":1,"L6_22":1,"L6_23":1,"L6_24":1,"L6_25":1,"L6_26":1}
+  audio: {"L5_01":1,"L5_02":1,"L5_03":1,"L5_04":1,"L5_05":1,"L5_06":1,"L5_07.cook":1,"L5_07.fruit":1,"L5_07.toy":1,"L5_08.cook":1,"L5_08.fruit":1,"L5_08.toy":1,"L5_09":1,"L5_10":1,"L5_11":1,"L5_12":1,"L5_13":1,"L5_14":1,"L5_15":1,"L5_16":1,"L6_01":1,"L6_02":1,"L6_03":1,"L6_04":1,"L6_05":1,"L6_06":1,"L6_07":1,"L6_08":1,"L6_09":1,"L6_10":1,"L6_11":1,"L6_12":1,"L6_13":1,"L6_14":1,"L6_15":1,"L6_16":1,"L6_17":1,"L6_18":1,"L6_20":1,"L6_21":1,"L6_22":1,"L6_23":1,"L6_24":1,"L6_25":1,"L6_26":1}
 };

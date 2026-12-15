@@ -181,8 +181,10 @@
     }
 
     /* ---------- voice ---------- */
-    function sayLine(id, force) {
+    function sayLine(id, force, who) {
       var L = D.lines[id];
+      /* each speaker has a voice of their own kind; a line said by several people has one clip per speaker (L5_07.cook) */
+      if (who && D.audio[id + '.' + who]) return FX.clip(AUD + id + '.' + who + '.m4a', force, false);
       if (D.audio[id]) return FX.clip(AUD + id + '.m4a', force, false);
       return A.say({ s: L.s.replace(/[，。！？、,.!?]/g, '') }, force);
     }
@@ -207,9 +209,9 @@
         '<div class="adv-en" hidden>' + A.esc(L.en) + '</div></div>' +
         '<div class="adv-btns"><button class="btn adv-hear" aria-label="Hear it">🔊</button><button class="btn adv-enb">EN</button>' +
         '<button class="btn primary adv-next">Next ▶</button></div></div>';
-      sayLine(it.line, false);
+      sayLine(it.line, false, who);
       return new Promise(function (resolve) {
-        box.querySelector('.adv-hear').onclick = function () { sayLine(it.line, true); };
+        box.querySelector('.adv-hear').onclick = function () { sayLine(it.line, true, who); };
         box.querySelector('.adv-enb').onclick = function () { var en = box.querySelector('.adv-en'); en.hidden = !en.hidden; };
         box.querySelector('.adv-next').onclick = function () {
           FX.pop(); box.hidden = true;
