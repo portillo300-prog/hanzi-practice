@@ -8,7 +8,10 @@
   V.norm = function (t) { return String(t || '').replace(/[\s，。！？、：；,.!?:;“”‘’"'「」()（）]/g, ''); };
   V.file = function (id) { var e = OWN.byId[id]; return e ? e.f : null; };
   V.idForText = function (t) { return OWN.byText[V.norm(t)] || null; };
-  V.fileForText = function (t) { var id = V.idForText(t); return id ? V.file(id) : null; };
+  /* whole-word clips cut by hand from a narrator sentence (kept here so a rebuild of audio-own.js does not drop them).
+     洗衣服 comes from FB-11 我还会洗衣服, so it is said as one word with a light "fu", not three slow syllables. */
+  var EXTRA = { '洗衣服': 'audio/WD-X-xiyifu.m4a' };
+  V.fileForText = function (t) { var id = V.idForText(t); return id ? V.file(id) : (EXTRA[V.norm(t)] || null); };
   V.secs = function (id) { var e = OWN.byId[id]; return e ? e.secs : 0; };
 
   /* story s5 -> ST05-01, ST05-02 ... and ST05-TITLE */
