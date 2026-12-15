@@ -2,6 +2,10 @@
    Every Chinese line has s (simplified), t (traditional), py (tone numbers) and en (shown only when she taps "EN").
    Audio: adv/audio/<line id>.m4a when it exists (ADV.audio lists them); otherwise the app's own clips by text. */
 window.ADV = {
+  levels: [
+    { id: 'l5', lesson: 5, s: '云云的生日', t: '雲雲的生日', py: 'yun2 yun2 de5 sheng1 ri4', en: "Yunyun's Birthday", pic: 'i_cake' },
+    { id: 'l6', lesson: 6, s: '我会做的事', t: '我會做的事', py: 'wo3 hui4 zuo4 de5 shi4', en: 'Things I Can Do', pic: 'hero_wash' }
+  ],
   people: {
     hero: { s: '我', t: '我', py: 'wo3', h: 128 },
     mama: { s: '妈妈', t: '媽媽', py: 'ma1 ma5', h: 168, img: 'mama_stand', talk: 'mama_talk' },
@@ -11,7 +15,12 @@ window.ADV = {
     yun: { s: '云云', t: '雲雲', py: 'yun2 yun2', h: 118, img: 'yun_stand', talk: 'yun_hug' },
     cook: { s: '面包叔叔', t: '麵包叔叔', py: 'mian4 bao1 shu1 shu5', h: 168, img: 'cook_stand', talk: 'cook_tray' },
     fruit: { s: '水果爷爷', t: '水果爺爺', py: 'shui3 guo3 ye2 ye5', h: 166, img: 'fruit_thumb', talk: 'fruit_basket' },
-    toy: { s: '玩具叔叔', t: '玩具叔叔', py: 'wan2 ju4 shu1 shu5', h: 172, img: 'toy_wave', talk: 'toy_hold' }
+    toy: { s: '玩具叔叔', t: '玩具叔叔', py: 'wan2 ju4 shu1 shu5', h: 172, img: 'toy_wave', talk: 'toy_hold' },
+    /* level 6 (inside the house: bigger people) */
+    mama6: { s: '妈妈', t: '媽媽', py: 'ma1 ma5', h: 318, img: 'mama_explain', talk: 'mama_explain' },
+    baba6: { s: '爸爸', t: '爸爸', py: 'ba4 ba5', h: 335, img: 'baba_clap', talk: 'baba_clap' },
+    gege6: { s: '哥哥', t: '哥哥', py: 'ge1 ge5', h: 275, img: 'boy_stand', talk: 'boy_wink' },
+    miao: { s: '苗苗', t: '苗苗', py: 'miao2 miao5', h: 248, img: 'miao_wave', talk: 'miao_wave' }
   },
   lines: {
     L5_01: { s: '今天是云云的生日！', t: '今天是雲雲的生日！', py: 'jin1 tian1 shi4 yun2 yun2 de5 sheng1 ri4', en: "Today is Yunyun's birthday!" },
@@ -29,7 +38,32 @@ window.ADV = {
     L5_13: { s: '云云，祝你生日快乐！', t: '雲雲，祝你生日快樂！', py: 'yun2 yun2 zhu4 ni3 sheng1 ri4 kuai4 le4', en: 'Happy birthday, Yunyun!' },
     L5_14: { s: '谢谢！今天我六岁了！', t: '謝謝！今天我六歲了！', py: 'xie4 xie5 jin1 tian1 wo3 liu4 sui4 le5', en: "Thank you! Today I'm six!" },
     L5_15: { s: '我们一起唱生日歌！', t: '我們一起唱生日歌！', py: 'wo3 men5 yi4 qi3 chang4 sheng1 ri4 ge1', en: "Let's sing the birthday song together!" },
-    L5_16: { s: '云云来了！', t: '雲雲來了！', py: 'yun2 yun2 lai2 le5', en: 'Yunyun is coming!' }
+    L5_16: { s: '云云来了！', t: '雲雲來了！', py: 'yun2 yun2 lai2 le5', en: 'Yunyun is coming!' },
+    L6_01: { s: '苗苗今天来家里玩！', t: '苗苗今天來家裡玩！', py: 'miao2 miao5 jin1 tian1 lai2 jia1 li3 wan2', en: "Miaomiao is coming over to play today!" },
+    L6_02: { s: '可是，我们要做的事真多！', t: '可是，我們要做的事真多！', py: 'ke3 shi4 wo3 men5 yao4 zuo4 de5 shi4 zhen1 duo1', en: "But we have so many things to do!" },
+    L6_03: { s: '妈妈，我会做！', t: '媽媽，我會做！', py: 'ma1 ma5 wo3 hui4 zuo4', en: "Mom, I can do it!" },
+    L6_04: { s: '可是你小，你不会！', t: '可是你小，你不會！', py: 'ke3 shi4 ni3 xiao3 ni3 bu2 hui4', en: "But you are little. You can't!" },
+    L6_05: { s: '你别说我小！', t: '你別說我小！', py: 'ni3 bie2 shuo1 wo3 xiao3', en: "Don't say I'm little!" },
+    L6_06: { s: '好！你会做什么？', t: '好！你會做什麼？', py: 'hao3 ni3 hui4 zuo4 shen2 me5', en: "OK! What can you do?" },
+    L6_07: { s: '我会收拾房间，还会洗衣服！', t: '我會收拾房間，還會洗衣服！', py: 'wo3 hui4 shou1 shi5 fang2 jian1 hai2 hui4 xi3 yi1 fu5', en: "I can tidy my room, and I can wash clothes too!" },
+    L6_08: { s: '不好了！我的房间真乱！', t: '不好了！我的房間真亂！', py: 'bu4 hao3 le5 wo3 de5 fang2 jian1 zhen1 luan4', en: "Oh no! My room is a real mess!" },
+    L6_09: { s: '你会收拾吗？', t: '你會收拾嗎？', py: 'ni3 hui4 shou1 shi5 ma5', en: "Can you tidy it up?" },
+    L6_10: { s: '我会！', t: '我會！', py: 'wo3 hui4', en: "I can!" },
+    L6_11: { s: '你的房间真好看！', t: '你的房間真好看！', py: 'ni3 de5 fang2 jian1 zhen1 hao3 kan4', en: "Your room looks really nice!" },
+    L6_12: { s: '你还会洗衣服吗？', t: '你還會洗衣服嗎？', py: 'ni3 hai2 hui4 xi3 yi1 fu5 ma5', en: "Can you wash clothes too?" },
+    L6_13: { s: '我会洗！你看！', t: '我會洗！你看！', py: 'wo3 hui4 xi3 ni3 kan4', en: "I can! Look!" },
+    L6_14: { s: '小猫饿了！', t: '小貓餓了！', py: 'xiao3 mao1 e4 le5', en: "The cat is hungry!" },
+    L6_15: { s: '小猫饿了，我会喂！', t: '小貓餓了，我會喂！', py: 'xiao3 mao1 e4 le5 wo3 hui4 wei4', en: "The cat is hungry, and I can feed it!" },
+    L6_16: { s: '谢谢你！你真好！', t: '謝謝你！你真好！', py: 'xie4 xie5 ni3 ni3 zhen1 hao3', en: "Thank you! You are so kind!" },
+    L6_17: { s: '你好！我来了！', t: '你好！我來了！', py: 'ni3 hao3 wo3 lai2 le5', en: "Hello! I'm here!" },
+    L6_18: { s: '你的帽子真好看！', t: '你的帽子真好看！', py: 'ni3 de5 mao4 zi5 zhen1 hao3 kan4', en: "Your hat is really pretty!" },
+    L6_20: { s: '不好了！小猫抓破了我的帽子！', t: '不好了！小貓抓破了我的帽子！', py: 'bu4 hao3 le5 xiao3 mao1 zhua1 po4 le5 wo3 de5 mao4 zi5', en: "Oh no! The cat tore my hat!" },
+    L6_21: { s: '苗苗，对不起！', t: '苗苗，對不起！', py: 'miao2 miao5 dui4 bu5 qi3', en: "Miaomiao, I'm sorry!" },
+    L6_22: { s: '没关系！帽子真好看！', t: '沒關係！帽子真好看！', py: 'mei2 guan1 xi5 mao4 zi5 zhen1 hao3 kan4', en: "It's OK! The hat is so pretty!" },
+    L6_23: { s: '你会做的事真不少！', t: '你會做的事真不少！', py: 'ni3 hui4 zuo4 de5 shi4 zhen1 bu4 shao3', en: "You can do quite a lot of things!" },
+    L6_24: { s: '你们都是好孩子！', t: '你們都是好孩子！', py: 'ni3 men5 dou1 shi4 hao3 hai2 zi5', en: "You are all good children!" },
+    L6_25: { s: '我会做的事真不少！', t: '我會做的事真不少！', py: 'wo3 hui4 zuo4 de5 shi4 zhen1 bu4 shao3', en: "I can do quite a lot of things!" },
+    L6_26: { s: '我会收拾小房间！', t: '我會收拾小房間！', py: 'wo3 hui4 shou1 shi5 xiao3 fang2 jian1', en: "I can tidy my little room!" }
   },
   /* writing tasks: word, which character is blank, picture, English clue */
   write: {
@@ -45,7 +79,23 @@ window.ADV = {
     gei: { s: '给', t: '給', py: 'gei3', b: 0, img: 'i_gift', en: 'to give; for' },
     zhang: { s: '一张', t: '一張', py: 'yi4 zhang1', b: 1, img: 'i_card', en: 'one (card)' },
     ka2: { s: '生日卡', t: '生日卡', py: 'sheng1 ri4 ka3', b: 2, img: 'i_card', en: 'birthday card' },
-    sui: { s: '六岁', t: '六歲', py: 'liu4 sui4', b: 1, img: 'i_cake', en: 'six years old' }
+    sui: { s: '六岁', t: '六歲', py: 'liu4 sui4', b: 1, img: 'i_cake', en: 'six years old' },
+    w6_shi: { s: '做事', t: '做事', py: 'zuo4 shi4', b: 1, img: 'o_label', en: "to do things, to do chores" },
+    w6_hui: { s: '会做', t: '會做', py: 'hui4 zuo4', b: 0, img: 'hero_sweep', en: "can do (know how to do)" },
+    w6_ke: { s: '可是', t: '可是', py: 'ke3 shi4', b: 0, img: 'boy_wink', en: "but" },
+    w6_bie: { s: '别说', t: '別說', py: 'bie2 shuo1', b: 0, img: 'hero_mad', en: "don't say" },
+    w6_shou: { s: '收拾', t: '收拾', py: 'shou1 shi5', b: 0, img: 'o_bookrow', en: "to tidy up" },
+    w6_shi2: { s: '收拾', t: '收拾', py: 'shou1 shi5', b: 1, img: 'o_toybox', en: "to tidy up" },
+    w6_fang: { s: '房间', t: '房間', py: 'fang2 jian1', b: 0, img: 'b_home', en: "room" },
+    w6_jian: { s: '房间', t: '房間', py: 'fang2 jian1', b: 1, img: 'b_home', en: "room" },
+    w6_xi: { s: '洗衣服', t: '洗衣服', py: 'xi3 yi1 fu5', b: 0, img: 'o_shirtdirty', en: "to wash clothes" },
+    w6_hai: { s: '还会', t: '還會', py: 'hai2 hui4', b: 0, img: 'hero_wash', en: "can also" },
+    w6_e: { s: '饿了', t: '餓了', py: 'e4 le5', b: 0, img: 'cat_hungry', en: "hungry" },
+    w6_mao1: { s: '小猫', t: '小貓', py: 'xiao3 mao1', b: 1, img: 'cat_sit', en: "little cat" },
+    w6_mao2: { s: '小猫的毛', t: '小貓的毛', py: 'xiao3 mao1 de5 mao2', b: 3, img: 'cat_sit', en: "the cat's fur" },
+    w6_po: { s: '抓破', t: '抓破', py: 'zhua1 po4', b: 1, img: 'o_hattorn', en: "to scratch and tear" },
+    w6_gan: { s: '赶跑', t: '趕跑', py: 'gan3 pao3', b: 0, img: 'cat_run', en: "to chase away" },
+    w6_bao4: { s: '抱猫', t: '抱貓', py: 'bao4 mao1', b: 0, img: 'hero_cat', en: "to hug the cat" }
   },
   words: {
     cake: { s: '蛋糕', t: '蛋糕', py: 'dan4 gao1', img: 'i_cake' },
@@ -60,7 +110,21 @@ window.ADV = {
   build: {
     mama: { line: 'L5_10', tiles: [['妈妈', '媽媽'], ['给', '給'], ['云云', '雲雲'], ['买了', '買了'], ['蛋糕', '蛋糕'], ['和', '和'], ['水果', '水果']] },
     baba: { line: 'L5_11', tiles: [['爸爸', '爸爸'], ['给', '給'], ['云云', '雲雲'], ['买了', '買了'], ['面包', '麵包'], ['和', '和'], ['玩具', '玩具']] },
-    kids: { line: 'L5_12', tiles: [['哥哥', '哥哥'], ['和', '和'], ['姐姐', '姐姐'], ['给', '給'], ['云云', '雲雲'], ['一张', '一張'], ['生日卡', '生日卡']] }
+    kids: { line: 'L5_12', tiles: [['哥哥', '哥哥'], ['和', '和'], ['姐姐', '姐姐'], ['给', '給'], ['云云', '雲雲'], ['一张', '一張'], ['生日卡', '生日卡']] },
+    room6: { line: 'L6_26', tiles: [['我', '我'], ['会', '會'], ['收拾', '收拾'], ['小', '小'], ['房间', '房間']] },
+    cat6: { line: 'L6_15', tiles: [['小猫', '小貓'], ['饿了', '餓了'], ['我', '我'], ['会', '會'], ['喂', '喂']] },
+    end6: { line: 'L6_25', tiles: [['我', '我'], ['会做的', '會做的'], ['事', '事'], ['真', '真'], ['不少', '不少']] }
   },
-  audio: {"L5_01":1,"L5_02":1,"L5_03":1,"L5_04":1,"L5_05":1,"L5_06":1,"L5_07":1,"L5_08":1,"L5_09":1,"L5_10":1,"L5_11":1,"L5_12":1,"L5_13":1,"L5_14":1,"L5_15":1,"L5_16":1}
+  /* short words shown on buttons, labels and lesson cards (checked by the build) */
+  ui: {
+    miao: { s: '苗苗', t: '苗苗' }, yun: { s: '云云', t: '雲雲' }, yeye: { s: '爷爷', t: '爺爺' },
+    ican: { s: '我会做', t: '我會做' }, room: { s: '收拾房间', t: '收拾房間' }, wash: { s: '洗衣服', t: '洗衣服' }, shop: { s: '买东西', t: '買東西' },
+    feed: { s: '喂小猫', t: '喂小貓' }, sorry: { s: '对不起', t: '對不起' },
+    hui: { s: '会', t: '會' }, bie: { s: '别', t: '別' }, iwash: { s: '我会洗衣服', t: '我會洗衣服' }, dontsay: { s: '别说我小', t: '別說我小' },
+    book: { s: '书', t: '書' }, toy: { s: '玩具', t: '玩具' }, clothes: { s: '衣服', t: '衣服' },
+    gege: { s: '哥哥', t: '哥哥' }, mama: { s: '妈妈', t: '媽媽' }, men: { s: '门', t: '門' }, ri: { s: '日', t: '日' }, jian: { s: '间', t: '間' },
+    myroom: { s: '我的房间', t: '我的房間' }, cathungry: { s: '小猫饿了', t: '小貓餓了' }, coming: { s: '苗苗来了', t: '苗苗來了' },
+    mao1: { s: '猫', t: '貓' }, mao2: { s: '毛', t: '毛' }, list: { s: '我会做的事', t: '我會做的事' }, alot: { s: '真不少', t: '真不少' }
+  },
+  audio: {"L5_01":1,"L5_02":1,"L5_03":1,"L5_04":1,"L5_05":1,"L5_06":1,"L5_07":1,"L5_08":1,"L5_09":1,"L5_10":1,"L5_11":1,"L5_12":1,"L5_13":1,"L5_14":1,"L5_15":1,"L5_16":1,"L6_01":1,"L6_02":1,"L6_03":1,"L6_04":1,"L6_05":1,"L6_06":1,"L6_07":1,"L6_08":1,"L6_09":1,"L6_10":1,"L6_11":1,"L6_12":1,"L6_13":1,"L6_14":1,"L6_15":1,"L6_16":1,"L6_17":1,"L6_18":1,"L6_20":1,"L6_21":1,"L6_22":1,"L6_23":1,"L6_24":1,"L6_25":1,"L6_26":1}
 };

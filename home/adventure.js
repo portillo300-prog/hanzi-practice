@@ -1,57 +1,55 @@
 /* Adventures: walk around a small world, talk to people, write characters to solve problems.
-   Level 5 = 云云的生日 (Lesson 5). Tap the ground to walk; tap a person or a ✨ thing to go there.
-   Saves at the start of every stage (adv.l5 = { stage, finished, toy }). No fail states: a wrong try just says "Look again!". */
+   Tap the ground to walk; tap a person or a ✨ thing to go there. Level 5 (云云的生日) lives in this file;
+   every other level is its own file (adventure-l6.js ...) that registers window.ADV_LEVELS.<id> = function (G) {...}; the list is ADV.levels.
+   Saves at the start of every stage (adv.l5 / adv.l6 = { stage, finished, ... }). No fail states: a wrong try just says "Look again!". */
 (window.HANZI_MODS = window.HANZI_MODS || []).push(function (A) {
   'use strict';
   var D = window.ADV; if (!D) return;
   var FX = A.FX, $ = A.$, app = A.app, STROKES = window.STROKES || {};
   var W = 1000, H = 620, IMG = 'adv/img/', AUD = 'adv/audio/';
-  var KEY = 'adv.l5';
 
   function T(o) { return A.script() === 't' ? (o.t || o.s) : o.s; }
   function wait(ms) { return new Promise(function (r) { A.later(r, ms); }); }
   function img(n) { return IMG + n + '.png'; }
-  function load() { return A.store.get(KEY, null) || { stage: 1, finished: false, toy: 'car', plays: 0 }; }
-  function save(s) { A.store.set(KEY, s); }
+  function load(id) { return A.store.get('adv.' + id, null) || { stage: 1, finished: false, toy: 'car', plays: 0 }; }
+  function level(id) { return D.levels.filter(function (l) { return l.id === id; })[0]; }
 
-  A.registerGame({ id: 'adventure', name: 'Adventures', icon: '🗺️', tag: 'Walk, talk and write in a story!', order: 5, earnText: 'earn up to ⭐ 60' }, function (p) {
-    if (p[0] === 'l5') return play(p[1] === 'new');
+  A.registerGame({ id: 'adventure', name: 'Adventures', icon: '🗺️', tag: 'Walk, talk and write in a story!', order: 5, earnText: 'earn up to ⭐ 60 each' }, function (p) {
+    if (p[0] && level(p[0])) return play(level(p[0]), p[1] === 'new');
     menu();
   });
 
   /* ---------------- menu ---------------- */
   function menu() {
-    var s = load();
-    var started = s.stage > 1 && !s.finished;
     app.innerHTML =
       '<div class="screen adv-menu"><div class="topbar"><button class="btn" data-go="#/games">‹ Games</button>' + A.walletPill() + '</div>' +
       '<div class="hero small"><div class="bigemoji">🗺️</div><h1 class="gh">Adventures</h1>' +
-      '<p class="shophint">Walk around, talk to people, and write characters to help them!</p></div>' +
-      '<div class="adv-card">' +
-      '<img class="adv-card-pic" src="' + img('i_cake') + '" alt="">' +
-      '<div class="adv-card-txt"><div class="adv-card-zh">' + A.row(T({ s: '云云的生日', t: '雲雲的生日' })) + '</div>' +
-      '<div class="adv-card-py">' + A.pinyinHTML('yun2 yun2 de5 sheng1 ri4', null, 'sm') + '</div>' +
-      '<div class="adv-card-en">Lesson 5 · Yunyun\'s Birthday' + (s.finished ? ' · ⭐ done!' : '') + '</div></div></div>' +
-      '<div class="startrow">' +
-      (started ? '<button class="btn primary big" id="advgo">▶ Continue (part ' + s.stage + ' of 4)</button><button class="btn" id="advnew">Start over</button>'
-               : '<button class="btn primary big" id="advgo">▶ ' + (s.finished ? 'Play again' : 'Start') + '</button>') +
-      '</div>' +
-      '<p class="adv-more">More lessons are coming!</p></div>';
-    $('advgo').onclick = function () { FX.pop(); A.go('#/g/adventure/l5' + (s.finished ? '/new' : '')); };
-    if ($('advnew')) $('advnew').onclick = function () { FX.pop(); A.go('#/g/adventure/l5/new'); };
+      '<p class="shophint">Walk around, talk to people, and write characters to help them!</p></div><div class="adv-levels">' +
+      D.levels.map(function (l) {
+        var s = load(l.id), started = s.stage > 1 && !s.finished;
+        return '<div class="adv-card"><img class="adv-card-pic" src="' + img(l.pic) + '" alt="">' +
+          '<div class="adv-card-txt"><div class="adv-card-zh">' + A.row(T(l)) + '</div>' +
+          '<div class="adv-card-py">' + A.pinyinHTML(l.py, null, 'sm') + '</div>' +
+          '<div class="adv-card-en">Lesson ' + l.lesson + ' · ' + l.en + (s.finished ? ' · ⭐ done!' : '') + '</div>' +
+          '<div class="adv-card-go"><button class="btn primary" data-play="' + l.id + (s.finished ? '/new' : '') + '">▶ ' + (started ? 'Continue (part ' + s.stage + ' of 4)' : s.finished ? 'Play again' : 'Start') + '</button>' +
+          (started ? '<button class="btn" data-play="' + l.id + '/new">Start over</button>' : '') + '</div></div></div>';
+      }).join('') + '</div><p class="adv-more">More lessons are coming!</p></div>';
+    Array.prototype.forEach.call(app.querySelectorAll('[data-play]'), function (b) { b.onclick = function () { FX.pop(); A.go('#/g/adventure/' + b.getAttribute('data-play')); }; });
   }
 
   /* ---------------- play ---------------- */
-  function play(fresh) {
-    var st = load();
+  function play(lv, fresh) {
+    var st = load(lv.id);
+    function save(s) { A.store.set('adv.' + lv.id, s); }
     if (fresh) { st.stage = 1; st.finished = false; save(st); }
-    var alive = true, busy = false, ents = {}, hero, goals = [], heroAnim = null, idleT = null, writer = null;
+    var alive = true, busy = false, ents = {}, hero, goals = [], heroAnim = null, writer = null, carry = null;
+    var bounds = { x0: 40, x1: W - 40, y0: 345, y1: H - 12 }, speed = 0.24;   // a level may change these (rooms, bigger people)
 
     app.innerHTML =
       '<div class="adv" id="adv">' +
       '<div class="adv-top"><button class="btn" id="advquit">✕</button><div class="adv-goal" id="advgoal"></div><div class="adv-bag" id="advbag"></div>' + A.soundBtn() + '</div>' +
       '<div class="adv-vp" id="advvp"><div class="adv-stage" id="advstage">' +
-      '<div class="adv-sky"></div><div class="adv-walk"></div><div class="adv-path"></div></div></div>' +
+      '<div class="adv-sky"></div><div class="adv-walk"></div><div class="adv-path"></div><div class="adv-room" id="advroom" hidden></div></div></div>' +
       '<div class="adv-talk" id="advtalk" hidden></div>' +
       '<div class="adv-modal" id="advmodal" hidden></div></div>';
     A.bindTop(function () {});
@@ -113,7 +111,7 @@
     /* ---------- walking ---------- */
     var FR = { side: ['walk_2', 'walk_3', 'walk_4', 'walk_5', 'walk_6', 'walk_7'], front: ['front_1', 'front_2', 'front_3', 'front_4'], back: ['back_1', 'back_2', 'back_3', 'back_4'] };
     var walkDone = null, heroPose = null;
-    function clampXY(x, y) { return { x: Math.max(40, Math.min(W - 40, x)), y: Math.max(345, Math.min(H - 12, y)) }; }
+    function clampXY(x, y) { return { x: Math.max(bounds.x0, Math.min(bounds.x1, x)), y: Math.max(bounds.y0, Math.min(bounds.y1, y)) }; }
     function walkTo(x, y) {
       var p = clampXY(x, y);
       if (heroAnim) cancelAnimationFrame(heroAnim);
@@ -124,13 +122,14 @@
         var sx = hero.x, sy = hero.y, dx = p.x - sx, dy = p.y - sy, dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < 6) { walkDone = null; standFacing(dx); return resolve(true); }
         var dir = Math.abs(dx) > Math.abs(dy) * 0.7 ? 'side' : (dy > 0 ? 'front' : 'back');
-        var frames = FR[dir], t0 = performance.now(), dur = dist / 0.24; // 240 px per second
-        hero.flip = dir === 'side' && dx < 0;
+        var frames = FR[dir], t0 = performance.now(), dur = dist / speed;
+        hero.flip = carry ? dx < 0 : dir === 'side' && dx < 0;
         function step(now) {
           if (!alive) return;
           var k = Math.min(1, (now - t0) / dur);
           hero.x = sx + dx * k; hero.y = sy + dy * k;
-          setImg(hero, frames[Math.floor((now - t0) / 105) % frames.length]); place(hero);
+          if (carry) { setImg(hero, carry.img); var gy = hero.y; hero.y -= Math.abs(Math.sin((now - t0) / 120)) * 9; place(hero); hero.y = gy; }
+          else { setImg(hero, frames[Math.floor((now - t0) / 105) % frames.length]); place(hero); }
           if (k < 1) { heroAnim = requestAnimationFrame(step); return; }
           heroAnim = null; standFacing(dx);
           if (walkDone) { var r = walkDone; walkDone = null; r(true); }
@@ -138,7 +137,7 @@
         heroAnim = requestAnimationFrame(step);
       });
     }
-    function standFacing(dx) { hero.flip = false; setImg(hero, 'hero_stand'); place(hero); }
+    function standFacing(dx) { if (!carry) hero.flip = false; setImg(hero, carry ? carry.img : 'hero_stand'); place(hero); }
     function pose(n, ms) {
       setImg(hero, n); heroPose = n;
       if (ms) A.later(function () { if (heroPose === n && !heroAnim) setImg(hero, 'hero_stand'); }, ms);
@@ -149,7 +148,7 @@
     function goal(id, spot, fn) {
       var e = ents[id]; if (!e) throw new Error('adventure goal without a thing on the map: ' + id);
       var m = document.createElement('div'); m.className = 'adv-mark'; m.textContent = '👇';
-      m.style.transform = 'translate(' + e.x + 'px,' + (e.y - (e.flat ? 222 : e.h * depth(e.y)) - 8) + 'px)';
+      m.style.transform = 'translate(' + e.x + 'px,' + (e.y - (e.mh != null ? e.mh : e.flat ? 222 : e.h * depth(e.y)) - 8) + 'px)';
       stage.appendChild(m);
       goals.push({ id: id, spot: spot, fn: fn, mark: m });
     }
@@ -378,6 +377,57 @@
       });
     }
 
+    // go to one thing, then do something there
+    function go(id, spot, fn) { return new Promise(function (r) { goal(id, spot, function () { dropGoal(id); return Promise.resolve(fn ? fn() : null).then(r); }); }); }
+
+    /* ---------- rooms (levels that happen inside a house) ---------- */
+    function room(name) {
+      clearGoals(); Object.keys(ents).forEach(remove); carry = null;
+      var R = $('advroom'); R.hidden = false; R.style.backgroundImage = "url('" + IMG + name + ".jpg')";
+    }
+    function addHero(x, y, h) { hero = ent('hero', { img: 'hero_stand', x: x, y: y, h: h, cls: 'adv-hero' }); return hero; }
+    // an invisible place on the background (shelf, box) that can be tapped, with a Chinese label
+    function zone(id, x, y, w, h, label, ly) {
+      var el = document.createElement('div'); el.className = 'adv-ent adv-zone'; el.setAttribute('data-id', id);
+      el.innerHTML = '<div class="adv-zonebox" style="width:' + w + 'px;height:' + h + 'px"></div>' + (label ? '<div class="adv-label" style="bottom:' + (ly || 0) + 'px">' + A.row(T(label)) + '</div>' : '');
+      var e = { id: id, x: x, y: y, h: h, mh: h, flat: true, el: el, im: null }; stage.appendChild(el); ents[id] = e; place(e); return e;
+    }
+    function setCarry(c) {   // c = { img: hero picture, thing: small picture held in her hands }
+      carry = c; var old = hero.el.querySelector('.adv-held'); if (old) old.parentNode.removeChild(old);
+      if (c && c.thing) { var i = document.createElement('div'); i.className = 'adv-held'; i.innerHTML = '<img alt="" src="' + img(c.thing) + '">'; hero.el.appendChild(i); }
+      hero.flip = false; setImg(hero, c ? c.img : 'hero_stand'); place(hero);
+    }
+
+    function finish(o) {
+      var first = !st.finished;
+      st.finished = true; st.stage = 1; st.plays = (st.plays || 0) + 1; save(st);
+      var pay = first ? 30 : 10;
+      A.earn(pay);
+      if (first && A.earnGold) A.earnGold(1);
+      if (A.addKibble) A.addKibble(first ? 3 : 1);
+      return A.showWin({
+        emoji: o.emoji, title: o.title, accent: o.accent, stars: 3,
+        lines: [o.line, 'You earned ⭐ ' + pay + (first ? ', a super star 🌟' : '') + ' and 🥣 kibble for your pet!'],
+        primary: { label: '🗺️ Adventures', fn: function () { A.go('#/g/adventure'); } },
+        secondary: { label: '🐶 My pet', fn: function () { A.go('#/pet'); } }
+      });
+    }
+    function run(stages) {   // start at the saved part, then play on to the end
+      stages.reduce(function (p, f, i) { return i + 1 < st.stage ? p : p.then(function () { return alive ? f() : null; }); }, Promise.resolve())
+        .catch(function (e) { if (window.console) console.error('adventure', e); });
+    }
+
+    if (lv.id !== 'l5') {   // the other levels get the same tools
+      return window.ADV_LEVELS[lv.id]({
+        A: A, D: D, FX: FX, $: $, T: T, st: st, save: save, stage: stage, ents: ents, bounds: bounds, wait: wait, img: img,
+        setSpeed: function (v) { speed = v; }, alive: function () { return alive; }, hero: function () { return hero; },
+        ent: ent, place: place, setImg: setImg, remove: remove, person: person, room: room, addHero: addHero, zone: zone, setCarry: setCarry, pose: pose, walkTo: walkTo,
+        goal: goal, dropGoal: dropGoal, clearGoals: clearGoals, go: go, gather: gather, setGoal: setGoal, setBag: function (b) { bag = b; showBag(); }, got: got,
+        talk: talk, narrate: narrate, check: check, write: write, pick: pick, listen: listen, build: build, lesson: lesson, stageCard: stageCard, modal: modal, closeModal: closeModal,
+        finish: finish, run: run
+      });
+    }
+
     /* ================= LEVEL 5 ================= */
     function setup(stageN) {
       world();
@@ -523,7 +573,7 @@
         .then(function () { return write('sui', 'Write 岁 on the cake: 六岁 = six years old!'); })
         .then(function () { return talk([{ who: 'baba', line: 'L5_15' }]); })
         .then(function () { pose('hero_jump'); ['mama', 'baba', 'gege', 'jiejie', 'yun'].forEach(function (k) { if (ents[k]) ents[k].el.classList.add('adv-party'); }); FX.confetti({ x: 0.5, y: 0.3, n: 120 }); return song(); })
-        .then(function () { return finish(); });
+        .then(function () { return finish({ emoji: '🎂', title: T({ s: '生日快乐，云云！', t: '生日快樂，雲雲！' }), accent: '#ef6f8a', line: 'You fixed the list, went shopping, and made the party happen!' }); });
     }
 
     // "Happy Birthday" melody (public domain), played with a soft triangle wave
@@ -541,27 +591,8 @@
       return wait((t - ac.currentTime) * 1000 + 300).then(function () { try { ac.close(); } catch (e) { /* ignore */ } });
     }
 
-    function finish() {
-      var first = !st.finished;
-      st.finished = true; st.stage = 1; st.plays = (st.plays || 0) + 1; save(st);
-      var pay = first ? 30 : 10;
-      A.earn(pay);
-      if (first && A.earnGold) A.earnGold(1);
-      if (A.addKibble) A.addKibble(first ? 3 : 1);
-      return A.showWin({
-        emoji: '🎂', title: '生日快乐，云云！', accent: '#ef6f8a', stars: 3,
-        lines: ['You fixed the list, went shopping, and made the party happen!', 'You earned ⭐ ' + pay + (first ? ', a super star 🌟' : '') + ' and 🥣 kibble for your pet!'],
-        primary: { label: '🗺️ Adventures', fn: function () { A.go('#/g/adventure'); } },
-        secondary: { label: '🐶 My pet', fn: function () { A.go('#/pet'); } }
-      });
-    }
-
     /* ---------- start ---------- */
     setup(st.stage);
-    var chain = Promise.resolve();
-    if (st.stage <= 1) chain = chain.then(stage1);
-    if (st.stage <= 2) chain = chain.then(stage2);
-    if (st.stage <= 3) chain = chain.then(stage3);
-    chain.then(stage4).catch(function (e) { if (window.console) console.error('adventure', e); });
+    run([stage1, stage2, stage3, stage4]);
   }
 });
