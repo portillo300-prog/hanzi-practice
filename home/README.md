@@ -34,3 +34,16 @@ Read flashcards, About & credits page.
 
 ## Not built yet (ideas)
 Radical browser (Pleco-style: characters by radical, radical to characters), a mascot, more lessons (send photos of the book pages).
+
+## Before you build or publish from the Mac
+Pull the latest copy from GitHub first. On Dec 15 a publish from an older copy quietly undid the 洗衣服 audio fix
+(cleaned syllable clips, faster word playback, the whole-word 洗衣服 clip). It is restored now.
+
+## Voices still to redo
+Big brother 哥哥 in Adventure level 6 (我会做的事) still speaks with the voice Mom used before, so he sounds like a woman.
+Make these four clips again with a young boy's voice, same file names, in `adv/audio/`:
+- `L6_04.m4a` 可是你小，你不会！
+- `L6_09.m4a` 你会收拾吗？
+- `L6_11.m4a` 你的房间真好看！
+- `L6_23.m4a` 你会做的事真不少！
+Then stamp a new version in `sw.js` so phones and iPads pick them up.

@@ -160,6 +160,9 @@
     if (!soundOn && !force) return Promise.resolve(false);
     ac(); unlockPlayer();
     var i = 0, my = ++seqRun;
+    // syllables: load them all first and leave only a short breath between them, so a word does not come out slow and choppy
+    var gap = maxMs ? 120 : 40;
+    var ready = maxMs ? Promise.resolve() : Promise.all(urls.map(function (u) { return blobFor(u).catch(function () {}); }));
     function next() {
       if (my !== seqRun) return Promise.resolve(true);   // cancelled by a newer clip: nothing is wrong
       if (i >= urls.length) return Promise.resolve(true);
@@ -167,13 +170,13 @@
       return viaPlayer(u).then(function () {
         return new Promise(function (res) {
           var fin = false;
-          function done() { if (fin) return; fin = true; player.removeEventListener('ended', done); setTimeout(res, 120); }
+          function done() { if (fin) return; fin = true; player.removeEventListener('ended', done); setTimeout(res, gap); }
           player.addEventListener('ended', done);
           setTimeout(done, maxMs || 2500);
         });
       }).then(next);
     }
-    return next().catch(function () { return false; }).then(function (ok) { return track(ok, force, auto); });
+    return ready.then(next).catch(function () { return false; }).then(function (ok) { return track(ok, force, auto); });
   };
 
   /* Sound check: tries each step and reports what works on THIS device */
