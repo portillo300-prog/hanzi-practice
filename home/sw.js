@@ -3,7 +3,7 @@
 // and if the app is closed halfway through, the next open carries on where it stopped instead of starting over.
 // While the app is in use, files come straight from the device; nothing is downloaded again in the background.
 // (scripts/build.mjs only rewrites the VERSION and ASSETS lines below, so this code survives a rebuild.)
-const VERSION = '17f5daa49e';
+const VERSION = '147271e798';
 const CACHE = 'hanzi-' + VERSION;
 const ASSETS = [
   './',
