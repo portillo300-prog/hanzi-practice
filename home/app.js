@@ -51,6 +51,7 @@
   // two items are a "clash" when a child could not tell them apart from the clue (same pinyin + tone, or the same English meaning)
   function clash(a, b) { return a.s !== b.s && (pinyinText(a.py) === pinyinText(b.py) || plainEn(a.en).toLowerCase() === plainEn(b.en).toLowerCase()); }
   function keyOf(L, it) { return L.id + ':' + it.s; }
+  function cheerZh(p) { return script === 't' ? (p.t || p.zh) : p.zh; }
   function textOf(it) { return script === 't' ? (it.t || it.s) : it.s; }
   function titleOf(L) { return script === 't' ? L.title.t : L.title.s; }
   function lessonById(id) { return lessons.filter(function (l) { return l.id === id; })[0]; }
@@ -189,7 +190,7 @@
   function praiseHTML(p, small) {
     if (small) return '<div class="pe">' + p.emoji + '</div><div class="pn">' + p.en + '</div>';
     return '<div class="pe">' + p.emoji + '</div>' +
-      (p.zh ? '<div class="pz">' + p.zh + '</div>' + pinyinHTML(p.py, null, 'sm') + '<div class="pn">' + p.en + '</div>'
+      (p.zh ? '<div class="pz">' + cheerZh(p) + '</div>' + pinyinHTML(p.py, null, 'sm') + '<div class="pn">' + p.en + '</div>'
             : '<div class="pn big">' + p.en + '</div>');
   }
   function showPraise(p, small) {
@@ -203,7 +204,7 @@
   }
   function nudgeHTML() {
     var p = FX.nudge();
-    return p.zh ? '<b>' + p.zh + '</b> ' + pinyinText(p.py) + ' — ' + p.en : p.en;
+    return p.zh ? '<b>' + cheerZh(p) + '</b> ' + pinyinText(p.py) + ' — ' + p.en : p.en;
   }
 
   /* ---------- audio clips (recorded by native speakers) ---------- */
@@ -243,7 +244,7 @@
       '<div class="wincard">' +
       '<div class="win-emoji">' + (o.emoji || '🎉') + '</div>' +
       '<div class="win-title">' + o.title + '</div>' +
-      '<div class="win-zh">' + cheer.zh + ' ' + pinyinHTML(cheer.py, null, 'sm') + '</div>' +
+      '<div class="win-zh">' + cheerZh(cheer) + ' ' + pinyinHTML(cheer.py, null, 'sm') + '</div>' +
       (o.stars ? '<div class="win-stars">' + [1, 2, 3].map(function (n) { return '<span class="' + (n <= o.stars ? 'on' : '') + '" style="animation-delay:' + (0.5 + n * 0.25) + 's">⭐</span>'; }).join('') + '</div>' : '') +
       (o.lines || []).map(function (l) { return '<div class="win-line">' + l + '</div>'; }).join('') +
       (o.sticker ? '<div class="win-sticker"><span class="st">' + o.sticker.emoji + '</span><small>' + o.sticker.label + '</small></div>' : '') +

@@ -42,7 +42,7 @@
     var st = load(lv.id);
     function save(s) { A.store.set('adv.' + lv.id, s); }
     if (fresh) { st.stage = 1; st.finished = false; save(st); }
-    var alive = true, busy = false, ents = {}, hero, goals = [], heroAnim = null, writer = null, carry = null;
+    var alive = true, busy = false, ents = {}, hero, goals = [], heroAnim = null, writer = null, carry = null, onWalk = null;
     var bounds = { x0: 40, x1: W - 40, y0: 345, y1: H - 12 }, speed = 0.24;   // a level may change these (rooms, bigger people)
 
     app.innerHTML =
@@ -130,6 +130,7 @@
           hero.x = sx + dx * k; hero.y = sy + dy * k;
           if (carry) { setImg(hero, carry.img); var gy = hero.y; hero.y -= Math.abs(Math.sin((now - t0) / 120)) * 9; place(hero); hero.y = gy; }
           else { setImg(hero, frames[Math.floor((now - t0) / 105) % frames.length]); place(hero); }
+          if (onWalk) onWalk(hero);
           if (k < 1) { heroAnim = requestAnimationFrame(step); return; }
           heroAnim = null; standFacing(dx);
           if (walkDone) { var r = walkDone; walkDone = null; r(true); }
@@ -187,6 +188,12 @@
       if (who && D.audio[id + '.' + who]) return FX.clip(AUD + id + '.' + who + '.m4a', force, false);
       if (D.audio[id]) return FX.clip(AUD + id + '.m4a', force, false);
       return A.say({ s: L.s.replace(/[，。！？、,.!?]/g, '') }, force);
+    }
+
+    /* a word: the narrator's clip when there is one (W-<codepoints>), else the app's own sounds */
+    function sayWord(s, force) {
+      var k = 'W-' + Array.from(s).map(function (c) { return c.charCodeAt(0).toString(16); }).join('');
+      return D.audio[k] ? FX.clip(AUD + k + '.m4a', force, false) : A.say({ s: s }, force);
     }
 
     /* ---------- talking ---------- */
@@ -284,7 +291,7 @@
             writer = null;
             $('advslot').innerHTML = A.glyph(ch); $('advslot').classList.add('done');
             FX.ding(); FX.confetti({ x: 0.5, y: 0.45, n: 40 }); A.showPraise(FX.praise(), false);
-            A.say({ s: w.s }, false);
+            sayWord(w.s, false);
             A.later(function () { closeModal(); pose('hero_cheer', 1400); resolve(); }, 1500);
           }
         });
@@ -303,7 +310,7 @@
           b.onclick = function () {
             if (b.classList.contains('ok')) return;
             var o = opts[+b.getAttribute('data-i')];
-            if (o.zh) A.say({ s: o.zh.s }, false);
+            if (o.zh) sayWord(o.zh.s, false);
             if (o.ok) { FX.ding(); b.classList.add('ok'); got++; picked.push(o); if (got >= need) A.later(function () { closeModal(); resolve(picked); }, 800); }
             else { FX.oops(); b.classList.add('no'); $('advqmsg').innerHTML = wrongMsg ? wrongMsg(o) : 'Look again! 👀'; A.later(function () { b.classList.remove('no'); }, 600); }
           };
@@ -384,7 +391,7 @@
 
     /* ---------- rooms (levels that happen inside a house) ---------- */
     function room(name) {
-      clearGoals(); Object.keys(ents).forEach(remove); carry = null;
+      clearGoals(); Object.keys(ents).forEach(remove); carry = null; onWalk = null;
       var R = $('advroom'); R.hidden = false; R.style.backgroundImage = "url('" + IMG + name + ".jpg')";
     }
     function addHero(x, y, h) { hero = ent('hero', { img: 'hero_stand', x: x, y: y, h: h, cls: 'adv-hero' }); return hero; }
@@ -426,7 +433,7 @@
         ent: ent, place: place, setImg: setImg, remove: remove, person: person, room: room, addHero: addHero, zone: zone, setCarry: setCarry, pose: pose, walkTo: walkTo,
         goal: goal, dropGoal: dropGoal, clearGoals: clearGoals, go: go, gather: gather, setGoal: setGoal, setBag: function (b) { bag = b; showBag(); }, got: got,
         talk: talk, narrate: narrate, check: check, write: write, pick: pick, listen: listen, build: build, lesson: lesson, stageCard: stageCard, modal: modal, closeModal: closeModal,
-        finish: finish, run: run
+        finish: finish, run: run, sayWord: sayWord, onWalk: function (f) { onWalk = f; }
       });
     }
 

@@ -199,3 +199,35 @@
 .adv-zt { font-weight: 900; }
 .adv-label { font-size: 34px; padding: 0 12px; }
 @media (max-width: 520px) { .adv-list.adv-list6 { grid-template-columns: 1fr; } .adv-check .adv-opt { min-width: 96px; } .adv-check .adv-opt img { height: 70px; } }
+/* levels 1-4, 7-9 (2026-12-22): put in order, sort, spots */
+.adv-o-line { display: flex; gap: 8px; justify-content: center; margin: 6px 0 12px; }
+.adv-o-slot { width: 74px; height: 74px; border: 4px dashed var(--line); border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; color: var(--muted); }
+.adv-o-slot.done { border-style: solid; border-color: var(--t3); }
+.adv-o-slot img { max-width: 60px; max-height: 60px; }
+.adv-o-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 104px; font-size: 28px; }
+.adv-o-tile img { height: 80px; max-width: 110px; object-fit: contain; }
+.adv-s-item { display: flex; gap: 14px; align-items: center; justify-content: center; margin: 4px 0 12px; }
+.adv-s-item img { height: 110px; }
+.adv-spotbox { width: min(330px, 76vw, 46vh); }
+.adv-spotbox .adv-patch { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+.adv-moon img { filter: drop-shadow(0 0 22px #fff3b0); }
+@media (orientation: landscape) and (max-height: 519px) {
+  .adv-o-slot { width: 50px; height: 50px; } .adv-o-slot img { max-width: 40px; max-height: 40px; } .adv-o-line { margin: 2px 0 6px; }
+  .adv-o-tile img { height: 58px; } .adv-o-tile { font-size: 22px; min-width: 90px; padding: 4px 8px; } .adv-s-item { margin: 0 0 6px; } .adv-s-item img { height: 62px; } .adv-spotbox { width: 52vh; }
+}
+@media (max-width: 420px) { .adv-o-slot { width: 60px; height: 60px; } .adv-o-tile { min-width: 92px; } }
+.adv-spotbox img { aspect-ratio: 1; object-fit: contain; }
+:root:not([data-theme="elena"]) .adv-w-pic, :root:not([data-theme="elena"]) .adv-s-item img, :root:not([data-theme="elena"]) .adv-opt img, :root:not([data-theme="elena"]) .adv-o-tile img, :root:not([data-theme="elena"]) .adv-o-slot img, :root:not([data-theme="elena"]) .adv-chip img { filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, .8)); }
+/* win card on a phone held sideways: everything fits, and the top can always be reached */
+.win { align-items: safe center; }
+@media (max-height: 520px) {
+  .win { padding: 8px; } .win .wincard { max-width: 640px; padding: 10px 20px 12px; border-radius: 24px; } .win .win-emoji { font-size: 44px; } .win .win-emoji img { height: 48px !important; width: auto !important; }
+  .win .win-title { font-size: 28px; margin-top: 0; } .win .win-zh { font-size: 21px; margin-top: 0; } .win .win-zh .pinyin { font-size: 15px; } .win .win-stars { font-size: 32px; margin: 2px 0 0; }
+  .win .win-line { font-size: 16px; margin-top: 4px; line-height: 1.3; } .win .win-btns { margin-top: 8px; } .win .win-btns .btn { padding-top: 8px; padding-bottom: 8px; min-height: 44px; }
+}
+/* narrow phone held upright: a 4-character word and its picture fit side by side, picture answers fit without scrolling */
+@media (max-width: 480px) {
+  .adv-w-top { gap: 10px; } .adv-w-pic { height: 64px; max-width: 72px; object-fit: contain; } .adv-w-word { font-size: 44px; gap: 4px; }
+  .adv-opt img, .adv-opts.big .adv-opt img { height: 76px; } .adv-opt { min-width: 100px; padding: 8px; font-size: 18px; } .adv-opts { gap: 8px; }
+}
+.adv-card { width: min(560px, 100%); }
