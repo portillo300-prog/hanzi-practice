@@ -97,6 +97,11 @@
     }
     function pos(e) { var r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
     c.style.touchAction = 'none';
+    // iPhone: stop the long-press text selection, magnifier and Copy / Look Up menu while writing
+    ['touchstart', 'touchmove', 'touchend', 'gesturestart'].forEach(function (t) { c.addEventListener(t, function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false }); });
+    box.addEventListener('touchstart', function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
+    c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    c.addEventListener('selectstart', function (e) { e.preventDefault(); });
     c.addEventListener('pointerdown', function (e) { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (er) {} cur = [pos(e)]; redraw(); });
     c.addEventListener('pointermove', function (e) { if (!cur) return; var p = pos(e), l = cur[cur.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) >= 1.5) { cur.push(p); redraw(); } });
     function end() { if (!cur) return; strokes.push(cur); cur = null; redraw(); if (onStroke) onStroke(strokes.length); }

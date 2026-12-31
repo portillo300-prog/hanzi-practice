@@ -108,3 +108,6 @@
 .ff .ffhear { border: 0; background: none; font-size: 18px; }
 .ff .shell { margin-top: 8px; }
 @media (max-width: 420px) { .ff .dexinfo { flex-direction: column; align-items: center; } }
+/* no text selection or iPhone long-press menu on the Food Fight screen */
+.ff, .ff * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.ff .wbox, .ff .wbox canvas { touch-action: none; -webkit-user-drag: none; }
