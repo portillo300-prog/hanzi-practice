@@ -3,7 +3,7 @@
 // and if the app is closed halfway through, the next open carries on where it stopped instead of starting over.
 // While the app is in use, files come straight from the device; nothing is downloaded again in the background.
 // (scripts/build.mjs only rewrites the VERSION and ASSETS lines below, so this code survives a rebuild.)
-const VERSION = '72b9e90653';
+const VERSION = 'a77accaffb';
 const CACHE = 'hanzi-' + VERSION;
 const ASSETS = [
   './',
@@ -1502,8 +1502,7 @@ const ASSETS = [
   './adv/audio/W-95ee4e0095ee.m4a',
   './adv/audio/W-98de4e0a5929.m4a',
   './adv/audio/W-9ed1591c.m4a',
-  './adv/audio/W-9ed17b14.m4a'
-];
+  './adv/audio/W-9ed17b14.m4a', './hw.js', './creatures.js', './foodfight-audio.js', './foodfight.js', './foodfight.css', './mon/bao-back.png', './mon/bao.png', './mon/chuan-back.png', './mon/chuan.png', './mon/doujiang-back.png', './mon/doujiang.png', './mon/hulu-back.png', './mon/hulu.png', './mon/huoguo-back.png', './mon/huoguo.png', './mon/xlb-back.png', './mon/xlb.png', './mon/youtiao-back.png', './mon/youtiao.png', './mon/yue-back.png', './mon/yue.png'];
 
 const PREFIX = 'hanzi-';
 const AT_ONCE = 6;   // downloads running side by side during an update
